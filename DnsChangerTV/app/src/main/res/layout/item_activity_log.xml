@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/card_bg_selector"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/txtLogStatusBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#153326"
+        android:paddingStart="6dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="3dp"
+        android:textColor="@color/mint"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        tools:text="RESOLVED" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtLogDomain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/soft_white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="connectivitycheck.gstatic.com" />
+
+        <TextView
+            android:id="@+id/txtLogServer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/muted_gray"
+            android:textSize="11sp"
+            tools:text="Server: Cloudflare (1.1.1.1) • Just now" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtLogLatency"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/emerald"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="18 ms" />
+
+</LinearLayout>

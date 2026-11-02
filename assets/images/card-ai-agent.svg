@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <radialGradient id="aiGlow" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffd580" />
+      <stop offset="35%" stop-color="#ff6b6b" />
+      <stop offset="70%" stop-color="#ee5253" />
+      <stop offset="100%" stop-color="#341f97" stop-opacity="0.85" />
+    </radialGradient>
+    <linearGradient id="cageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#f1f2f6" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#ced6e0" stop-opacity="0.5" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#ff6b6b" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="24" fill="#eaf1ff" />
+
+  <!-- Soft background ambient halo -->
+  <circle cx="250" cy="245" r="160" fill="#d8e5ff" opacity="0.6" />
+
+  <!-- 3D Organic Particle Cloud / Core -->
+  <g filter="url(#softShadow)">
+    <ellipse cx="250" cy="250" rx="125" ry="120" fill="url(#aiGlow)" />
+    
+    <!-- Dense Particle Stipples for organic 3D texture -->
+    <g opacity="0.7" fill="#ffffff">
+      <circle cx="210" cy="200" r="3.5" /><circle cx="230" cy="180" r="2.5" />
+      <circle cx="270" cy="190" r="4" /><circle cx="290" cy="220" r="3" />
+      <circle cx="240" cy="230" r="5" /><circle cx="200" cy="240" r="3.5" />
+      <circle cx="220" cy="280" r="4" /><circle cx="260" cy="270" r="3" />
+      <circle cx="280" cy="290" r="4.5" /><circle cx="310" cy="260" r="3" />
+      <circle cx="180" cy="220" r="2.5" /><circle cx="320" cy="230" r="2" />
+    </g>
+
+    <!-- Outer Geometric Wireframe Polyhedral Cage -->
+    <polygon points="250,110 360,180 340,320 250,380 160,320 140,180" fill="none" stroke="url(#cageGrad)" stroke-width="4.5" stroke-linejoin="round" />
+    <polygon points="250,110 340,320 140,180" fill="none" stroke="url(#cageGrad)" stroke-width="3" stroke-dasharray="4,4" opacity="0.6" />
+    <polygon points="360,180 250,380 160,320" fill="none" stroke="url(#cageGrad)" stroke-width="3" stroke-dasharray="4,4" opacity="0.6" />
+    
+    <line x1="250" y1="110" x2="250" y2="380" stroke="#ffffff" stroke-width="3.5" opacity="0.8" />
+    <line x1="140" y1="180" x2="360" y2="180" stroke="#ffffff" stroke-width="3.5" opacity="0.8" />
+    <line x1="160" y1="320" x2="340" y2="320" stroke="#ffffff" stroke-width="3.5" opacity="0.8" />
+
+    <!-- Corner Joint Nodes -->
+    <circle cx="250" cy="110" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+    <circle cx="360" cy="180" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+    <circle cx="340" cy="320" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+    <circle cx="250" cy="380" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+    <circle cx="160" cy="320" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+    <circle cx="140" cy="180" r="7" fill="#ffffff" stroke="#ff7675" stroke-width="2" />
+  </g>
+</svg>

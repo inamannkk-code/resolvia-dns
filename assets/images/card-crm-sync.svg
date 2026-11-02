@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <filter id="blockShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#fd79a8" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="24" fill="#d6f4ee" />
+
+  <!-- Subtle grid backdrop -->
+  <g opacity="0.12" stroke="#00b894" stroke-width="1">
+    <line x1="50" y1="100" x2="450" y2="100" />
+    <line x1="50" y1="200" x2="450" y2="200" />
+    <line x1="50" y1="300" x2="450" y2="300" />
+    <line x1="50" y1="400" x2="450" y2="400" />
+    <line x1="100" y1="50" x2="100" y2="450" />
+    <line x1="200" y1="50" x2="200" y2="450" />
+    <line x1="300" y1="50" x2="300" y2="450" />
+    <line x1="400" y1="50" x2="400" y2="450" />
+  </g>
+
+  <!-- 3D Isometric Modular Architecture Blocks (Pink, Magenta, Sky Cyan) -->
+  <g transform="translate(250, 240)" filter="url(#blockShadow)">
+    <!-- Base Cluster Low Left (Cyan) -->
+    <g transform="translate(-110, 40)">
+      <polygon points="0,-30 52,0 0,30 -52,0" fill="#00cec9" />
+      <polygon points="-52,0 0,30 0,80 -52,50" fill="#0984e3" />
+      <polygon points="0,30 52,0 52,50 0,80" fill="#00a8ff" />
+    </g>
+
+    <!-- Cluster Mid Center High (Vibrant Pink & Coral) -->
+    <g transform="translate(0, -60)">
+      <polygon points="0,-45 78,0 0,45 -78,0" fill="#ff7675" />
+      <polygon points="-78,0 0,45 0,110 -78,65" fill="#e84393" />
+      <polygon points="0,45 78,0 78,65 0,110" fill="#fd79a8" />
+    </g>
+
+    <!-- Intersecting Modular Step Right (Deep Rose & Violet) -->
+    <g transform="translate(85, 20)">
+      <polygon points="0,-35 60,0 0,35 -60,0" fill="#fab1a0" />
+      <polygon points="-60,0 0,35 0,90 -60,55" fill="#d63031" />
+      <polygon points="0,35 60,0 60,55 0,90" fill="#e17055" />
+    </g>
+
+    <!-- Small Accent Top Spire (Electric Cyan) -->
+    <g transform="translate(10, -115)">
+      <polygon points="0,-18 30,0 0,18 -30,0" fill="#81ecec" />
+      <polygon points="-30,0 0,18 0,40 -30,22" fill="#00cec9" />
+      <polygon points="0,18 30,0 30,22 0,40" fill="#74b9ff" />
+    </g>
+
+    <!-- Front Step Bridge Block (Connecting pipelines) -->
+    <g transform="translate(-30, 75)">
+      <polygon points="0,-25 45,0 0,25 -45,0" fill="#ff7675" />
+      <polygon points="-45,0 0,25 0,60 -45,35" fill="#6c5ce7" />
+      <polygon points="0,25 45,0 45,35 0,60" fill="#a29bfe" />
+    </g>
+  </g>
+</svg>

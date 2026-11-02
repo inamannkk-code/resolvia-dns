@@ -1,0 +1,13 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+DnsChangerTV/.gradle/
+DnsChangerTV/build/
+DnsChangerTV/app/build/
+DnsChangerTV/local.properties

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <filter id="bladeShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="12" flood-color="#234e52" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="24" fill="#fdd9d4" />
+
+  <!-- Layered Fan Structure originating from bottom-left corner -->
+  <g transform="translate(40, 440)" filter="url(#bladeShadow)">
+    <path d="M 0,0 L 260,-120 C 310,-100 370,-50 410,0 Z" fill="#68d391" opacity="0.8" />
+    <path d="M 0,0 L 230,-190 C 290,-160 360,-90 380,-30 Z" fill="#4fd1c5" opacity="0.85" />
+    <path d="M 0,0 L 180,-260 C 250,-220 310,-140 330,-70 Z" fill="#38b2ac" opacity="0.9" />
+    <path d="M 0,0 L 120,-320 C 190,-280 250,-190 270,-120 Z" fill="#319795" opacity="0.95" />
+    <path d="M 0,0 L 60,-370 C 130,-330 180,-240 200,-170 Z" fill="#2c7a7b" />
+    <path d="M 0,0 L 0,-400 C 60,-360 110,-280 130,-210 Z" fill="#285e61" />
+
+    <!-- Architectural Specks / Terrazzo Stipples on Blades -->
+    <g fill="#1a365d" opacity="0.25">
+      <circle cx="120" cy="-160" r="2.5" />
+      <circle cx="140" cy="-180" r="3" />
+      <circle cx="100" cy="-240" r="2" />
+      <circle cx="60" cy="-280" r="3.5" />
+      <circle cx="170" cy="-120" r="2" />
+      <circle cx="210" cy="-90" r="3" />
+      <circle cx="250" cy="-60" r="2.5" />
+      <circle cx="70" cy="-330" r="2" />
+      <circle cx="30" cy="-360" r="3" />
+      <circle cx="150" cy="-210" r="2.5" />
+    </g>
+
+    <path d="M 0,0 L 0,-400" stroke="#b2f5ea" stroke-width="2.5" />
+    <path d="M 0,0 L 60,-370" stroke="#b2f5ea" stroke-width="2" />
+    <path d="M 0,0 L 120,-320" stroke="#b2f5ea" stroke-width="2" />
+    <path d="M 0,0 L 180,-260" stroke="#b2f5ea" stroke-width="2" />
+    <path d="M 0,0 L 230,-190" stroke="#b2f5ea" stroke-width="2" />
+    <path d="M 0,0 L 260,-120" stroke="#b2f5ea" stroke-width="2" />
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette: Resolvia (Craact Technologies) -->
+    <!-- Obsidian: Main background -->
+    <color name="obsidian">#0B0F0E</color>
+    <!-- Charcoal: Cards and panels -->
+    <color name="charcoal">#151C19</color>
+    <color name="charcoal_surface">#1A2320</color>
+    <color name="charcoal_border">#23302B</color>
+    <color name="charcoal_border_light">#2E3D37</color>
+
+    <!-- Emerald: Primary actions, active states -->
+    <color name="emerald">#00D68F</color>
+    <color name="emerald_pressed">#00BA7C</color>
+    <color name="emerald_surface">#153326</color>
+    <color name="emerald_dim">#1A4032</color>
+
+    <!-- Mint: Highlights, success, badges -->
+    <color name="mint">#A1F5D2</color>
+
+    <!-- Soft white: Headings and main text -->
+    <color name="soft_white">#F2F5F3</color>
+
+    <!-- Muted gray: Secondary text -->
+    <color name="muted_gray">#89958F</color>
+    <color name="subtle_gray">#57635D</color>
+
+    <!-- Status Alert / Danger -->
+    <color name="danger_red">#FF5C5C</color>
+    <color name="danger_surface">#332020</color>
+    <color name="warning_yellow">#FFD166</color>
+
+    <!-- Focus Outline for TV D-Pad navigation -->
+    <color name="tv_focus_stroke">#00D68F</color>
+</resources>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rodGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00cec9" />
+      <stop offset="70%" stop-color="#0984e3" />
+      <stop offset="100%" stop-color="#6c5ce7" />
+    </linearGradient>
+    <linearGradient id="rodGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#74b9ff" />
+      <stop offset="100%" stop-color="#0984e3" />
+    </linearGradient>
+    <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0984e3" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="24" fill="#fef1e3" />
+
+  <!-- 3D Kinetic Rod Matrix / Cloud Architecture Cylinder Grid -->
+  <g transform="translate(100, 90) rotate(18)" filter="url(#softGlow)">
+    <!-- Back Row -->
+    <g opacity="0.45">
+      <rect x="30" y="20" width="18" height="180" rx="9" fill="url(#rodGrad2)" />
+      <rect x="70" y="40" width="18" height="190" rx="9" fill="url(#rodGrad2)" />
+      <rect x="110" y="60" width="18" height="200" rx="9" fill="url(#rodGrad2)" />
+      <rect x="150" y="80" width="18" height="210" rx="9" fill="url(#rodGrad2)" />
+      <rect x="190" y="100" width="18" height="220" rx="9" fill="url(#rodGrad2)" />
+      <rect x="230" y="120" width="18" height="230" rx="9" fill="url(#rodGrad2)" />
+    </g>
+
+    <!-- Mid Row 1 -->
+    <g opacity="0.75">
+      <rect x="10" y="50" width="18" height="180" rx="9" fill="url(#rodGrad1)" />
+      <rect x="50" y="70" width="18" height="190" rx="9" fill="url(#rodGrad1)" />
+      <rect x="90" y="90" width="18" height="200" rx="9" fill="url(#rodGrad1)" />
+      <rect x="130" y="110" width="18" height="210" rx="9" fill="url(#rodGrad1)" />
+      <rect x="170" y="130" width="18" height="220" rx="9" fill="url(#rodGrad1)" />
+      <rect x="210" y="150" width="18" height="230" rx="9" fill="url(#rodGrad1)" />
+    </g>
+
+    <!-- Front Row Prominent -->
+    <g>
+      <rect x="-10" y="90" width="20" height="190" rx="10" fill="#00cec9" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="30" y="110" width="20" height="200" rx="10" fill="#00b894" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="70" y="130" width="20" height="210" rx="10" fill="#0984e3" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="110" y="150" width="20" height="220" rx="10" fill="#00cec9" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="150" y="170" width="20" height="230" rx="10" fill="#6c5ce7" stroke="#ffffff" stroke-width="1.5" />
+      <rect x="190" y="190" width="20" height="240" rx="10" fill="#0984e3" stroke="#ffffff" stroke-width="1.5" />
+    </g>
+
+    <!-- Top Cap Highlights for 3D realism -->
+    <ellipse cx="0" cy="100" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+    <ellipse cx="40" cy="120" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+    <ellipse cx="80" cy="140" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+    <ellipse cx="120" cy="160" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+    <ellipse cx="160" cy="180" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+    <ellipse cx="200" cy="200" rx="10" ry="7" fill="#ffffff" opacity="0.9" />
+  </g>
+</svg>

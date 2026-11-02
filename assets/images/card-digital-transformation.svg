@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <filter id="fiberGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="24" fill="#d7f3f1" />
+
+  <g transform="translate(40, 20)">
+    <!-- Converging Curvilinear Lines simulating 3D Hyperbolic Wave Weave -->
+    <path d="M 380,440 Q 280,300 240,160 T 360,40" fill="none" stroke="#00cec9" stroke-width="1.8" opacity="0.85" />
+    <path d="M 390,440 Q 290,290 230,160 T 340,30" fill="none" stroke="#0984e3" stroke-width="1.8" opacity="0.85" />
+    <path d="M 400,440 Q 300,280 220,160 T 320,20" fill="none" stroke="#6c5ce7" stroke-width="1.8" opacity="0.85" />
+    <path d="M 410,440 Q 310,270 210,160 T 300,15" fill="none" stroke="#e84393" stroke-width="1.8" opacity="0.85" />
+
+    <path d="M 360,450 Q 240,320 180,180 T 260,10" fill="none" stroke="#00b894" stroke-width="1.5" opacity="0.75" />
+    <path d="M 340,460 Q 210,340 150,200 T 220,15" fill="none" stroke="#0984e3" stroke-width="1.5" opacity="0.7" />
+    <path d="M 320,470 Q 180,360 120,220 T 180,25" fill="none" stroke="#fd79a8" stroke-width="1.5" opacity="0.65" />
+    <path d="M 300,480 Q 150,380 90,240 T 140,40" fill="none" stroke="#fdcb6e" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Counter Hyperbolic Splines -->
+    <path d="M 20,380 C 120,340 240,240 380,120" fill="none" stroke="#00cec9" stroke-width="2" opacity="0.6" />
+    <path d="M 30,360 C 130,320 250,220 390,100" fill="none" stroke="#0984e3" stroke-width="2" opacity="0.6" />
+    <path d="M 40,340 C 140,300 260,200 400,80" fill="none" stroke="#e84393" stroke-width="2" opacity="0.6" />
+    
+    <!-- Radiant Multi-Color Nodes on Fiber Trajectories -->
+    <g filter="url(#fiberGlow)">
+      <circle cx="280" cy="300" r="4.5" fill="#e84393" />
+      <circle cx="290" cy="270" r="3.5" fill="#00cec9" />
+      <circle cx="240" cy="250" r="5" fill="#fdcb6e" />
+      <circle cx="210" cy="220" r="4" fill="#0984e3" />
+      <circle cx="250" cy="180" r="4.5" fill="#e17055" />
+      <circle cx="230" cy="150" r="3.5" fill="#00b894" />
+      <circle cx="310" cy="190" r="5" fill="#6c5ce7" />
+      <circle cx="330" cy="220" r="4" fill="#fd79a8" />
+      <circle cx="350" cy="250" r="3.5" fill="#00cec9" />
+      <circle cx="180" cy="270" r="4" fill="#ff7675" />
+      <circle cx="160" cy="230" r="3" fill="#74b9ff" />
+      <circle cx="200" cy="310" r="4.5" fill="#55efc4" />
+      <circle cx="260" cy="340" r="4" fill="#a29bfe" />
+    </g>
+  </g>
+</svg>

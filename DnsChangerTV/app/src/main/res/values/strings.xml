@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Resolvia</string>
+    <string name="app_subtitle">DNS MANAGER</string>
+    <string name="craact_tagline">A product of Craact Technologies — Designing the Core of Tomorrow’s Enterprise</string>
+
+    <!-- Navigation / Tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_benchmark">Speed Test</string>
+    <string name="tab_profiles">Profiles</string>
+    <string name="tab_activity">Activity Log</string>
+    <string name="tab_tools">Health &amp; Rules</string>
+
+    <!-- Status -->
+    <string name="status_connected">CONNECTED &amp; PROTECTED</string>
+    <string name="status_disconnected">DISCONNECTED (SYSTEM DEFAULT)</string>
+    <string name="btn_connect">ONE-TAP CONNECT</string>
+    <string name="btn_disconnect">RESTORE ORIGINAL SETTINGS</string>
+    <string name="btn_benchmark">TEST ALL SERVERS</string>
+    <string name="btn_apply_recommendation">APPLY FASTEST DNS</string>
+
+    <!-- Profiles -->
+    <string name="profile_default">Default</string>
+    <string name="profile_adblocking">Ad Blocking</string>
+    <string name="profile_gaming">Gaming (Lowest Ping)</string>
+    <string name="profile_privacy">Privacy &amp; Security</string>
+    <string name="profile_family">Family Protection</string>
+    <string name="profile_custom">Custom DNS</string>
+
+    <!-- Threat Protection -->
+    <string name="threat_protection_title">Threat Protection</string>
+    <string name="threat_protection_desc">Blocks phishing, malware, telemetry, and tracking domains locally</string>
+
+    <!-- Notification -->
+    <string name="channel_name">Resolvia DNS Service</string>
+    <string name="channel_desc">Active DNS tunnel and protection service</string>
+    <string name="notif_title">Resolvia DNS Active</string>
+    <string name="notif_text">Securing queries via %s</string>
+</resources>

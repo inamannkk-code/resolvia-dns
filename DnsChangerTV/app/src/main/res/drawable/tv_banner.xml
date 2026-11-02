@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Background Gradient -->
+    <path
+        android:pathData="M0,0h320v180h-320z"
+        android:fillColor="#0D1527" />
+
+    <!-- Shield Icon Glow Background -->
+    <path
+        android:pathData="M70,45 L110,30 L110,85 C110,115 70,140 70,140 C70,140 30,115 30,85 L30,45 Z"
+        android:fillColor="#00E5FF"
+        android:fillAlpha="0.15" />
+
+    <!-- Shield Outline -->
+    <path
+        android:pathData="M70,45 L110,30 L110,85 C110,115 70,140 70,140 C70,140 30,115 30,85 L30,45 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="4"
+        android:fillColor="#00000000" />
+
+    <!-- Checkmark inside Shield -->
+    <path
+        android:pathData="M52,85 L65,98 L90,68"
+        android:strokeColor="#00E676"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Glowing TV Screen Accent -->
+    <path
+        android:pathData="M140,55 L300,55 L300,125 L140,125 Z"
+        android:fillColor="#15223A" />
+    <path
+        android:pathData="M140,55 L300,55 L300,125 L140,125 Z"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="2"
+        android:fillColor="#00000000" />
+
+    <!-- Signal waves -->
+    <path
+        android:pathData="M160,90 Q220,70 280,90"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M175,102 Q220,86 265,102"
+        android:strokeColor="#7C4DFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+</vector>
