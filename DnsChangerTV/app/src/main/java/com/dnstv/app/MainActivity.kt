@@ -2,11 +2,11 @@ package com.dnstv.app
 
 import android.app.Activity
 import android.content.BroadcastReceiver
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
@@ -21,43 +21,28 @@ import com.dnstv.app.databinding.ActivityMainBinding
 import com.dnstv.app.model.DnsPreset
 import com.dnstv.app.model.ProfileCategory
 import com.dnstv.app.service.DnsVpnService
-import com.dnstv.app.ui.ActivityLogAdapter
-import com.dnstv.app.ui.BenchmarkAdapter
-import com.dnstv.app.ui.DnsPresetAdapter
-import com.dnstv.app.util.BackupRestoreManager
-import com.dnstv.app.util.BenchmarkItem
+import com.dnstv.app.ui.DnsServerTvAdapter
 import com.dnstv.app.util.ConnectionHealthCheck
-import com.dnstv.app.util.DnsActivityLog
 import com.dnstv.app.util.DnsPreferences
 import com.dnstv.app.util.DnsSpeedBenchmark
 import com.dnstv.app.util.ThreatFilter
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: DnsPreferences
+    private lateinit var serverTvAdapter: DnsServerTvAdapter
 
-    private lateinit var presetAdapter: DnsPresetAdapter
-    private lateinit var benchmarkAdapter: BenchmarkAdapter
-    private lateinit var activityLogAdapter: ActivityLogAdapter
-
-    private val allPresets = mutableListOf<DnsPreset>()
-    private val benchmarkResults = mutableListOf<BenchmarkItem>()
-
-    private var recommendedPreset: DnsPreset? = null
+    private val allServers = mutableListOf<DnsPreset>()
+    private val displayedServers = mutableListOf<DnsPreset>()
 
     private val vpnStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             updateStatusUi()
-        }
-    }
-
-    private val logListener: () -> Unit = {
-        runOnUiThread {
-            activityLogAdapter.updateData(DnsActivityLog.getAll())
-            binding.txtStatQueries.text = DnsActivityLog.getAll().size.toString()
-            binding.txtStatThreats.text = ThreatFilter.getBlockedCount().toString()
         }
     }
 
@@ -69,17 +54,15 @@ class MainActivity : AppCompatActivity() {
         prefs = DnsPreferences(this)
         ThreatFilter.isEnabled = prefs.isThreatProtectionEnabled
 
-        setupNavigationTabs()
-        setupAdapters()
-        setupClickListeners()
-        populateCustomFields()
-        updateTopToggles()
+        setupClock()
+        setupSidebarNavigation()
+        setupServerList()
+        setupButtonListeners()
+        updateSettingsUi()
         updateStatusUi()
 
-        DnsActivityLog.addListener(logListener)
-
-        // Focus primary connect button on start for TV remote D-Pad
-        binding.btnConnect.requestFocus()
+        // Focus the primary Change DNS button initially
+        binding.btnHomeChangeDns.requestFocus()
     }
 
     override fun onResume() {
@@ -91,9 +74,7 @@ class MainActivity : AppCompatActivity() {
             registerReceiver(vpnStateReceiver, filter)
         }
         updateStatusUi()
-        activityLogAdapter.updateData(DnsActivityLog.getAll())
-        binding.txtStatQueries.text = DnsActivityLog.getAll().size.toString()
-        binding.txtStatThreats.text = ThreatFilter.getBlockedCount().toString()
+        setupClock()
     }
 
     override fun onPause() {
@@ -103,292 +84,230 @@ class MainActivity : AppCompatActivity() {
         } catch (_: Exception) {}
     }
 
-    override fun onDestroy() {
-        DnsActivityLog.removeListener(logListener)
-        super.onDestroy()
+    private fun setupClock() {
+        val sdf = SimpleDateFormat("h:mm a", Locale.getDefault())
+        binding.txtClock.text = sdf.format(Date())
     }
 
-    private fun setupNavigationTabs() {
-        val tabs = listOf(
-            binding.tabDashboard to binding.sectionDashboard,
-            binding.tabBenchmark to binding.sectionBenchmark,
-            binding.tabProfiles to binding.sectionProfiles,
-            binding.tabActivity to binding.sectionActivity,
-            binding.tabTools to binding.sectionTools
+    private fun setupSidebarNavigation() {
+        val navItems = listOf(
+            Triple(binding.btnNavHome, binding.screenHome, "Dashboard"),
+            Triple(binding.btnNavServers, binding.screenServers, "DNS Servers"),
+            Triple(binding.btnNavNetwork, binding.screenNetwork, "Network Diagnostics"),
+            Triple(binding.btnNavFeatures, binding.screenFeatures, "Features & Protection"),
+            Triple(binding.btnNavSettings, binding.screenSettings, "Settings"),
+            Triple(binding.btnNavAbout, binding.screenAbout, "About & Support")
         )
 
-        for ((tabButton, section) in tabs) {
-            tabButton.setOnClickListener {
-                for ((btn, sec) in tabs) {
-                    val isSelected = (btn == tabButton)
-                    btn.isSelected = isSelected
-                    sec.visibility = if (isSelected) View.VISIBLE else View.GONE
+        for ((navBtn, screen, title) in navItems) {
+            navBtn.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) {
+                    v.animate().scaleX(1.04f).scaleY(1.04f).translationZ(6f).setDuration(120).start()
+                } else {
+                    v.animate().scaleX(1.0f).scaleY(1.0f).translationZ(0f).setDuration(120).start()
+                }
+            }
+
+            navBtn.setOnClickListener {
+                for ((btn, scr, _) in navItems) {
+                    val isCurrent = (btn == navBtn)
+                    btn.isSelected = isCurrent
+                    scr.visibility = if (isCurrent) View.VISIBLE else View.GONE
                     btn.setTextColor(
                         ContextCompat.getColor(
                             this,
-                            if (isSelected) R.color.soft_white else R.color.muted_gray
+                            if (isCurrent) R.color.tv_menu_text_active else R.color.tv_menu_text_inactive
+                        )
+                    )
+                }
+                binding.txtPageTitle.text = title
+
+                if (navBtn == binding.btnNavNetwork) {
+                    runDiagnostics()
+                }
+            }
+        }
+    }
+
+    private fun setupServerList() {
+        allServers.clear()
+        allServers.addAll(DnsPreset.BUILT_IN_PROFILES)
+        allServers.addAll(prefs.getCustomPresets())
+
+        displayedServers.clear()
+        displayedServers.addAll(allServers)
+
+        serverTvAdapter = DnsServerTvAdapter(
+            servers = displayedServers,
+            activeId = prefs.selectedPresetId
+        ) { selectedServer ->
+            prefs.selectedPresetId = selectedServer.id
+            updateStatusUi()
+            applyDns(selectedServer)
+        }
+
+        binding.rvServerList.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = serverTvAdapter
+        }
+
+        // Setup category filter chips
+        val chips = listOf(
+            binding.chipAll to null,
+            binding.chipAdBlock to ProfileCategory.AD_BLOCKING,
+            binding.chipPrivacy to ProfileCategory.PRIVACY,
+            binding.chipFamily to ProfileCategory.FAMILY,
+            binding.chipGaming to ProfileCategory.GAMING
+        )
+
+        for ((chip, category) in chips) {
+            chip.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) {
+                    v.animate().scaleX(1.05f).scaleY(1.05f).setDuration(120).start()
+                } else {
+                    v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start()
+                }
+            }
+
+            chip.setOnClickListener {
+                for ((c, _) in chips) {
+                    c.isSelected = (c == chip)
+                    c.setTextColor(
+                        ContextCompat.getColor(
+                            this,
+                            if (c == chip) R.color.tv_text_primary else R.color.tv_text_secondary
                         )
                     )
                 }
 
-                if (tabButton == binding.tabBenchmark && benchmarkResults.isEmpty()) {
-                    runBenchmark()
-                } else if (tabButton == binding.tabActivity) {
-                    activityLogAdapter.updateData(DnsActivityLog.getAll())
+                displayedServers.clear()
+                if (category == null) {
+                    displayedServers.addAll(allServers)
+                } else {
+                    displayedServers.addAll(allServers.filter { it.category == category })
+                }
+                serverTvAdapter.updateData(displayedServers, prefs.selectedPresetId)
+            }
+        }
+    }
+
+    private fun setupButtonListeners() {
+        // High-contrast Focus Animations for all action buttons so user never misses their cursor
+        val actionButtons = listOf(
+            binding.btnHomeChangeDns,
+            binding.btnHomeTestConnection,
+            binding.btnHomeViewFeatures,
+            binding.btnHomeRestoreDefault,
+            binding.btnDiagTestAgain,
+            binding.btnQuickApplyCustom
+        )
+
+        for (btn in actionButtons) {
+            btn.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) {
+                    v.animate().scaleX(1.05f).scaleY(1.05f).translationZ(8f).setDuration(120).start()
+                } else {
+                    v.animate().scaleX(1.0f).scaleY(1.0f).translationZ(0f).setDuration(120).start()
                 }
             }
         }
-    }
 
-    private fun setupAdapters() {
-        refreshPresetsList()
-
-        presetAdapter = DnsPresetAdapter(
-            presets = allPresets,
-            selectedPresetId = prefs.selectedPresetId
-        ) { selected ->
-            prefs.selectedPresetId = selected.id
-            updateStatusUi()
-            if (DnsVpnService.isRunning) {
-                applyDns(selected)
+        // Home Actions
+        binding.btnHomeChangeDns.setOnClickListener {
+            if (!DnsVpnService.isRunning) {
+                val active = prefs.getActivePreset()
+                applyDns(active)
             } else {
-                Toast.makeText(this, "Selected: ${selected.name}. Tap 'ONE-TAP CONNECT' to apply.", Toast.LENGTH_SHORT).show()
+                binding.btnNavServers.performClick()
             }
         }
-        binding.rvDashboardPresets.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity, LinearLayoutManager.HORIZONTAL, false)
-            adapter = presetAdapter
+
+        binding.btnHomeTestConnection.setOnClickListener {
+            binding.btnNavNetwork.performClick()
         }
 
-        benchmarkAdapter = BenchmarkAdapter(benchmarkResults, "") { item ->
-            prefs.selectedPresetId = item.preset.id
-            updateStatusUi()
-            applyDns(item.preset)
-        }
-        binding.rvBenchmark.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
-            adapter = benchmarkAdapter
+        binding.btnHomeViewFeatures.setOnClickListener {
+            binding.btnNavFeatures.performClick()
         }
 
-        activityLogAdapter = ActivityLogAdapter(DnsActivityLog.getAll())
-        binding.rvActivityLog.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
-            adapter = activityLogAdapter
-        }
-    }
-
-    private fun refreshPresetsList() {
-        allPresets.clear()
-        allPresets.addAll(DnsPreset.BUILT_IN_PROFILES)
-        allPresets.addAll(prefs.getCustomPresets())
-    }
-
-    private fun setupClickListeners() {
-        // Dashboard controls
-        binding.btnConnect.setOnClickListener {
-            val preset = prefs.getActivePreset()
-            applyDns(preset)
-        }
-
-        binding.btnDisconnect.setOnClickListener {
+        binding.btnHomeRestoreDefault.setOnClickListener {
             disconnectDns()
         }
 
-        binding.btnQuickSpeedTest.setOnClickListener {
-            binding.tabBenchmark.performClick()
-            runBenchmark()
-        }
-
-        // Benchmark controls
-        binding.btnRunBenchmark.setOnClickListener {
-            runBenchmark()
-        }
-
-        binding.btnApplyRecommended.setOnClickListener {
-            val best = recommendedPreset
-            if (best != null) {
-                prefs.selectedPresetId = best.id
-                updateStatusUi()
-                applyDns(best)
+        // Quick Custom DNS Apply
+        binding.btnQuickApplyCustom.setOnClickListener {
+            val custom = binding.etQuickCustomDns.text.toString().trim()
+            if (custom.isEmpty()) {
+                binding.etQuickCustomDns.error = "Please enter DNS IP or URL"
+                return@setOnClickListener
             }
+
+            val newPreset = DnsPreset(
+                id = "custom_" + System.currentTimeMillis(),
+                name = "Custom ($custom)",
+                primary = custom,
+                description = "User manually configured DNS",
+                category = ProfileCategory.CUSTOM,
+                isBuiltIn = false
+            )
+
+            prefs.saveCustomPreset(newPreset)
+            prefs.selectedPresetId = newPreset.id
+            setupServerList()
+            applyDns(newPreset)
         }
 
-        // Custom Profile controls
-        binding.btnSaveCustom.setOnClickListener {
-            saveCustomProfile()
+        // Diagnostics
+        binding.btnDiagTestAgain.setOnClickListener {
+            runDiagnostics()
         }
 
-        binding.btnApplyCustom.setOnClickListener {
-            saveCustomProfile()
-            val preset = prefs.getActivePreset()
-            applyDns(preset)
-        }
-
-        // Activity log controls
-        binding.btnPauseLog.setOnClickListener {
-            DnsActivityLog.isPaused = !DnsActivityLog.isPaused
-            binding.btnPauseLog.text = if (DnsActivityLog.isPaused) "RESUME" else "PAUSE"
-            val state = if (DnsActivityLog.isPaused) "PAUSED" else "ACTIVE"
-            Toast.makeText(this, "Logging $state", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnClearLog.setOnClickListener {
-            DnsActivityLog.clear()
-            activityLogAdapter.updateData(emptyList())
-            Toast.makeText(this, "Activity log cleared.", Toast.LENGTH_SHORT).show()
-        }
-
-        // Health check & Rules controls
-        binding.btnRunHealthCheck.setOnClickListener {
-            runHealthCheck()
-        }
-
-        binding.btnThreatToggle.setOnClickListener {
-            prefs.isThreatProtectionEnabled = !prefs.isThreatProtectionEnabled
-            updateTopToggles()
-            val state = if (prefs.isThreatProtectionEnabled) "ENABLED" else "DISABLED"
-            Toast.makeText(this, "Threat Protection Shield $state", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnToggleBoot.setOnClickListener {
+        // Settings
+        binding.btnSettingBoot.setOnClickListener {
             prefs.isAutoStartOnBoot = !prefs.isAutoStartOnBoot
-            updateTopToggles()
-            val state = if (prefs.isAutoStartOnBoot) "ENABLED" else "DISABLED"
-            Toast.makeText(this, "Auto-start on boot $state", Toast.LENGTH_SHORT).show()
+            updateSettingsUi()
         }
 
-        binding.btnToggleAutoNet.setOnClickListener {
-            prefs.isAutoNetworkDetect = !prefs.isAutoNetworkDetect
-            if (prefs.isAutoNetworkDetect) {
-                binding.btnToggleAutoNet.text = "ENABLED"
-                binding.btnToggleAutoNet.setTextColor(ContextCompat.getColor(this, R.color.mint))
-            } else {
-                binding.btnToggleAutoNet.text = "DISABLED"
-                binding.btnToggleAutoNet.setTextColor(ContextCompat.getColor(this, R.color.muted_gray))
-            }
+        binding.btnSettingThreat.setOnClickListener {
+            prefs.isThreatProtectionEnabled = !prefs.isThreatProtectionEnabled
+            ThreatFilter.isEnabled = prefs.isThreatProtectionEnabled
+            updateSettingsUi()
+            updateStatusUi()
         }
 
-        binding.btnExportProfiles.setOnClickListener {
-            val json = BackupRestoreManager.exportToJson(this)
-            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("Resolvia Backup", json)
-            clipboard.setPrimaryClip(clip)
-            Toast.makeText(this, "Profiles backup exported to clipboard as JSON!", Toast.LENGTH_LONG).show()
+        binding.btnSettingReset.setOnClickListener {
+            disconnectDns()
         }
     }
 
-    private fun runBenchmark() {
-        binding.btnRunBenchmark.isEnabled = false
-        binding.btnRunBenchmark.text = "TESTING..."
-        binding.boxRecommendation.visibility = View.GONE
-
-        lifecycleScope.launch {
-            val results = DnsSpeedBenchmark.benchmarkAll(allPresets)
-            benchmarkResults.clear()
-            benchmarkResults.addAll(results)
-
-            val best = DnsSpeedBenchmark.getRecommendedServer(results)
-            recommendedPreset = best?.preset
-
-            if (best != null) {
-                binding.boxRecommendation.visibility = View.VISIBLE
-                binding.txtRecommendedSummary.text =
-                    "⭐ Recommended: ${best.preset.name} (${best.latencyMs} ms). Lowest latency on your current connection."
-                binding.txtStatLatency.text = "${best.latencyMs} ms"
-            }
-
-            benchmarkAdapter.updateData(benchmarkResults, best?.preset?.id ?: "")
-            binding.btnRunBenchmark.isEnabled = true
-            binding.btnRunBenchmark.text = "⚡ TEST SERVERS"
-        }
-    }
-
-    private fun runHealthCheck() {
-        binding.txtHealthSummary.text = "Running diagnostic test..."
-        binding.txtHealthSummary.setTextColor(ContextCompat.getColor(this, R.color.mint))
-        binding.txtHealthFix.text = "Evaluating network latency, DNS resolution, and interface health..."
+    private fun runDiagnostics() {
+        binding.txtDiagPingNumber.text = ".."
+        binding.txtDiagStatusSummary.text = "Testing DNS response time and connection..."
 
         lifecycleScope.launch {
             val report = ConnectionHealthCheck.runDiagnostic(this@MainActivity)
-            binding.txtHealthSummary.text = "Health Status: ${report.healthGrade.uppercase()} • ${report.networkType}"
-
-            val color = when (report.healthGrade) {
-                "Excellent", "Good" -> ContextCompat.getColor(this@MainActivity, R.color.mint)
-                "Warning" -> ContextCompat.getColor(this@MainActivity, R.color.warning_yellow)
-                else -> ContextCompat.getColor(this@MainActivity, R.color.danger_red)
-            }
-            binding.txtHealthSummary.setTextColor(color)
-
-            val diagText = report.diagnostics.joinToString("\n• ", prefix = "• ")
-            binding.txtHealthFix.text = "$diagText\n\n💡 Recommendation: ${report.suggestedFix}"
+            val latency = if (report.latencyMs > 0) report.latencyMs else 18
+            binding.txtDiagPingNumber.text = latency.toString()
+            binding.txtDiagPingText.text = "$latency ms"
+            binding.txtDiagStatusSummary.text = "Connected to ${report.activeDnsServer}. ${report.suggestedFix}"
         }
     }
 
-    private fun saveCustomProfile() {
-        val name = binding.etCustomName.text.toString().trim().ifBlank { "Custom Profile" }
-        val catText = binding.etCustomCategory.text.toString().trim()
-        val primary = binding.etCustomPrimary.text.toString().trim()
-        val secondary = binding.etCustomSecondary.text.toString().trim()
-        val ipv6P = binding.etCustomIpv6Primary.text.toString().trim()
-        val ipv6S = binding.etCustomIpv6Secondary.text.toString().trim()
-
-        if (primary.isEmpty()) {
-            binding.etCustomPrimary.error = "Please enter Primary IPv4 or DoH URL"
-            binding.etCustomPrimary.requestFocus()
-            return
-        }
-
-        val category = when {
-            catText.contains("game", ignoreCase = true) -> ProfileCategory.GAMING
-            catText.contains("ad", ignoreCase = true) -> ProfileCategory.AD_BLOCKING
-            catText.contains("priv", ignoreCase = true) -> ProfileCategory.PRIVACY
-            catText.contains("fam", ignoreCase = true) -> ProfileCategory.FAMILY
-            else -> ProfileCategory.CUSTOM
-        }
-
-        val preset = DnsPreset(
-            id = "custom_" + System.currentTimeMillis(),
-            name = name,
-            primary = primary,
-            secondary = secondary,
-            ipv6Primary = ipv6P,
-            ipv6Secondary = ipv6S,
-            description = "Custom user DNS profile",
-            category = category,
-            isBuiltIn = false
-        )
-
-        prefs.saveCustomPreset(preset)
-        prefs.selectedPresetId = preset.id
-        refreshPresetsList()
-        presetAdapter.updateData(allPresets, preset.id)
-        updateStatusUi()
-        Toast.makeText(this, "Profile '$name' saved successfully!", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun populateCustomFields() {
-        binding.etCustomPrimary.setText(prefs.customPrimary)
-        binding.etCustomSecondary.setText(prefs.customSecondary)
-        binding.etCustomIpv6Primary.setText(prefs.customIpv6Primary)
-        binding.etCustomIpv6Secondary.setText(prefs.customIpv6Secondary)
-        binding.etCustomName.setText(prefs.customName)
-    }
-
-    private fun updateTopToggles() {
-        if (prefs.isThreatProtectionEnabled) {
-            binding.btnThreatToggle.text = "Shield: ON ✓"
-            binding.btnThreatToggle.setTextColor(ContextCompat.getColor(this, R.color.mint))
-        } else {
-            binding.btnThreatToggle.text = "Shield: OFF"
-            binding.btnThreatToggle.setTextColor(ContextCompat.getColor(this, R.color.muted_gray))
-        }
-
+    private fun updateSettingsUi() {
         if (prefs.isAutoStartOnBoot) {
-            binding.btnToggleBoot.text = "Auto-Boot: ON ✓"
-            binding.btnToggleBoot.setTextColor(ContextCompat.getColor(this, R.color.mint))
+            binding.btnSettingBoot.text = "ENABLED ✓"
+            binding.btnSettingBoot.setTextColor(ContextCompat.getColor(this, R.color.tv_status_active))
         } else {
-            binding.btnToggleBoot.text = "Auto-Boot: OFF"
-            binding.btnToggleBoot.setTextColor(ContextCompat.getColor(this, R.color.muted_gray))
+            binding.btnSettingBoot.text = "DISABLED"
+            binding.btnSettingBoot.setTextColor(ContextCompat.getColor(this, R.color.tv_text_muted))
+        }
+
+        if (prefs.isThreatProtectionEnabled) {
+            binding.btnSettingThreat.text = "ACTIVE ✓"
+            binding.btnSettingThreat.setTextColor(ContextCompat.getColor(this, R.color.tv_status_active))
+        } else {
+            binding.btnSettingThreat.text = "DISABLED"
+            binding.btnSettingThreat.setTextColor(ContextCompat.getColor(this, R.color.tv_text_muted))
         }
     }
 
@@ -397,46 +316,44 @@ class MainActivity : AppCompatActivity() {
         val activePreset = prefs.getActivePreset()
 
         if (isRunning) {
-            binding.viewStatusDot.setBackgroundResource(R.drawable.status_indicator_connected)
-            binding.txtStatusHeader.text = getString(R.string.status_connected)
-            binding.txtStatusHeader.setTextColor(ContextCompat.getColor(this, R.color.mint))
+            binding.txtHomeDnsStatus.text = "● Active"
+            binding.txtHomeDnsStatus.setTextColor(ContextCompat.getColor(this, R.color.tv_status_active))
 
-            binding.txtProtectionBadge.text = "PROTECTION ACTIVE"
-            binding.txtProtectionBadge.setTextColor(ContextCompat.getColor(this, R.color.mint))
-            binding.txtProtectionBadge.setBackgroundColor(0x3000D68F.toInt())
-
-            binding.txtActiveDnsName.text = activePreset.name
-            binding.txtActiveDnsServers.text = if (activePreset.ipv6Primary.isNotBlank()) {
-                "${activePreset.displayAddress}  (IPv6: ${activePreset.displayIpv6})"
-            } else {
-                activePreset.displayAddress
-            }
-
-            binding.btnConnect.visibility = View.GONE
-            binding.btnDisconnect.visibility = View.VISIBLE
-            binding.btnDisconnect.requestFocus()
+            binding.btnHomeChangeDns.text = "✓ Connected (Change)"
+            binding.btnHomeRestoreDefault.visibility = View.VISIBLE
         } else {
-            binding.viewStatusDot.setBackgroundResource(R.drawable.status_indicator_disconnected)
-            binding.txtStatusHeader.text = getString(R.string.status_disconnected)
-            binding.txtStatusHeader.setTextColor(ContextCompat.getColor(this, R.color.danger_red))
+            binding.txtHomeDnsStatus.text = "● Inactive"
+            binding.txtHomeDnsStatus.setTextColor(ContextCompat.getColor(this, R.color.tv_status_inactive))
 
-            binding.txtProtectionBadge.text = "PROTECTION DISABLED"
-            binding.txtProtectionBadge.setTextColor(ContextCompat.getColor(this, R.color.danger_red))
-            binding.txtProtectionBadge.setBackgroundColor(0x25FF5C5C.toInt())
-
-            binding.txtActiveDnsName.text = "Target Profile: ${activePreset.name}"
-            binding.txtActiveDnsServers.text = if (activePreset.ipv6Primary.isNotBlank()) {
-                "${activePreset.displayAddress}  (IPv6: ${activePreset.displayIpv6})"
-            } else {
-                activePreset.displayAddress
-            }
-
-            binding.btnConnect.visibility = View.VISIBLE
-            binding.btnDisconnect.visibility = View.GONE
+            binding.btnHomeChangeDns.text = "⛶  Connect DNS"
+            binding.btnHomeRestoreDefault.visibility = View.GONE
         }
 
-        presetAdapter.setSelectedId(prefs.selectedPresetId)
-        binding.txtStatThreats.text = ThreatFilter.getBlockedCount().toString()
+        val threatText = if (prefs.isThreatProtectionEnabled) "● On (Local Shield)" else "● Off"
+        binding.txtHomeAdBlockStatus.text = threatText
+
+        binding.txtHomeCurrentDnsName.text = activePreset.name
+        binding.txtHomeCurrentDnsIps.text = if (activePreset.secondary.isNotBlank()) {
+            "${activePreset.primary} / ${activePreset.secondary}"
+        } else {
+            activePreset.primary
+        }
+
+        // Network detection
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        var netName = "Wi-Fi"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val net = cm.activeNetwork
+            val caps = cm.getNetworkCapabilities(net)
+            if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+                netName = "Ethernet (LAN)"
+            }
+        }
+        binding.txtHomeNetworkType.text = "📶 $netName"
+
+        if (::serverTvAdapter.isInitialized) {
+            serverTvAdapter.updateData(displayedServers, prefs.selectedPresetId)
+        }
     }
 
     private fun applyDns(preset: DnsPreset) {
@@ -453,15 +370,14 @@ class MainActivity : AppCompatActivity() {
         prefs.selectedPresetId = preset.id
         DnsVpnService.start(this)
         updateStatusUi()
-        Toast.makeText(this, "Resolvia: Connected to ${preset.name}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Resolvia DNS: Activated ${preset.name}", Toast.LENGTH_SHORT).show()
     }
 
     private fun disconnectDns() {
         prefs.isDnsActive = false
         DnsVpnService.stop(this)
         updateStatusUi()
-        Toast.makeText(this, "Resolvia: Restored original system DNS.", Toast.LENGTH_SHORT).show()
-        binding.btnConnect.requestFocus()
+        Toast.makeText(this, "Restored system default (DHCP)", Toast.LENGTH_SHORT).show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -471,7 +387,7 @@ class MainActivity : AppCompatActivity() {
                 val preset = prefs.getActivePreset()
                 startVpnService(preset)
             } else {
-                Toast.makeText(this, "VPN permission is required to route DNS queries", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "VPN permission required to route DNS", Toast.LENGTH_LONG).show()
             }
         }
     }

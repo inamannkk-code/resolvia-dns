@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/obsidian"
-    android:fillViewport="true">
+    android:background="@color/tv_bg_dark"
+    android:orientation="horizontal">
 
+    <!-- ================= LEFT SIDEBAR ================= -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="220dp"
+        android:layout_height="match_parent"
+        android:background="@color/tv_sidebar_bg"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
 
-        <!-- Header: Resolvia Branding & Craact Tagline -->
+        <!-- App Brand Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -21,917 +26,1183 @@
             android:orientation="horizontal">
 
             <ImageView
-                android:id="@+id/imgBrandLogo"
-                android:layout_width="220dp"
-                android:layout_height="52dp"
-                android:adjustViewBounds="true"
-                android:contentDescription="Resolvia DNS Manager"
-                android:scaleType="fitStart"
-                android:src="@drawable/banner_resolvia" />
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:contentDescription="Resolvia Logo"
+                android:src="@drawable/ic_logo_resolvia" />
 
-            <View
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
-
-            <!-- Top Toggles -->
-            <Button
-                android:id="@+id/btnThreatToggle"
+            <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_secondary_selector"
-                android:focusable="true"
-                android:focusableInTouchMode="true"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Shield: ON"
-                android:textColor="@color/mint"
-                android:textSize="12sp" />
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
 
-            <Button
-                android:id="@+id/btnToggleBoot"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/btn_secondary_selector"
-                android:focusable="true"
-                android:focusableInTouchMode="true"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="Auto-Boot: ON"
-                android:textColor="@color/soft_white"
-                android:textSize="12sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DNS TV"
+                    android:textColor="@color/tv_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Resolvia Manager"
+                    android:textColor="@color/tv_focus_stroke"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Company Tagline -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/craact_tagline"
-            android:textColor="@color/muted_gray"
-            android:textSize="12sp" />
+            android:text="DNS &amp; Ad Blocker for TV"
+            android:textColor="@color/tv_text_muted"
+            android:textSize="10sp" />
 
-        <!-- Navigation Tabs (Sleek, Focusable for TV D-Pad & Mobile Touch) -->
-        <HorizontalScrollView
+        <!-- Vertical Menu Items -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="28dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnNavHome"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="🏠  Home"
+                android:textColor="@color/tv_menu_text_active"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnNavServers"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="⛶  DNS Servers"
+                android:textColor="@color/tv_menu_text_inactive"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnNavNetwork"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="🌐  Network"
+                android:textColor="@color/tv_menu_text_inactive"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnNavFeatures"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="⚡  Features"
+                android:textColor="@color/tv_menu_text_inactive"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnNavSettings"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="⚙️  Settings"
+                android:textColor="@color/tv_menu_text_inactive"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnNavAbout"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/tv_menu_item_selector"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center_vertical|start"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="ⓘ  About"
+                android:textColor="@color/tv_menu_text_inactive"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:scrollbars="none">
+            android:text="Craact Technologies"
+            android:textColor="@color/tv_text_muted"
+            android:textSize="10sp" />
+    </LinearLayout>
 
-            <LinearLayout
+    <!-- ================= RIGHT MAIN CONTENT ================= -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="20dp">
+
+        <!-- Top Header Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtPageTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Dashboard"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Wi-Fi Status Pill -->
+            <TextView
+                android:id="@+id/txtWifiStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:background="#1500E676"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:text="📶 Connected"
+                android:textColor="@color/tv_status_active"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/tabDashboard"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:background="@drawable/tab_button_selector"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="🛡️ Dashboard"
-                    android:textColor="@color/soft_white"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+            <!-- Live Clock -->
+            <TextView
+                android:id="@+id/txtClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="10:24 PM" />
+        </LinearLayout>
 
-                <Button
-                    android:id="@+id/tabBenchmark"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/tab_button_selector"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="⚡ Speed Benchmark"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/tabProfiles"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/tab_button_selector"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="⚙️ Profiles (IPv4/IPv6)"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/tabActivity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/tab_button_selector"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="📋 Activity Log"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="13sp" />
-
-                <Button
-                    android:id="@+id/tabTools"
-                    android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/tab_button_selector"
-                    android:focusable="true"
-                    android:focusableInTouchMode="true"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="🩺 Health &amp; Rules"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </HorizontalScrollView>
-
-        <!-- ================= PAGE 1: DASHBOARD ================= -->
-        <LinearLayout
-            android:id="@+id/sectionDashboard"
+        <!-- ================= SCREEN 1: HOME DASHBOARD ================= -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/screenHome"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginTop="16dp"
-            android:orientation="vertical"
+            android:layout_weight="1"
+            android:fillViewport="true"
             android:visibility="visible">
 
-            <!-- Primary Status Panel -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/card_bg_selector"
+                android:orientation="vertical">
+
+                <!-- Hero Section Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/tv_focus_card_selector"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="24dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Faster, Safer, Ad-Free TV"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Use trusted DNS, block ads and trackers, and get a clean streaming experience on your TV."
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="140dp"
+                        android:layout_height="85dp"
+                        android:contentDescription="TV Graphic"
+                        android:src="@drawable/tv_banner_resolvia" />
+                </LinearLayout>
+
+                <!-- 3 Status Cards Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <!-- Card 1: DNS Status & Ad Blocking -->
+                    <LinearLayout
+                        android:id="@+id/cardDnsStatus"
+                        android:layout_width="0dp"
+                        android:layout_height="130dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_card_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🎯"
+                                android:textSize="18sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="DNS Status"
+                                    android:textColor="@color/tv_text_muted"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/txtHomeDnsStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="● Inactive"
+                                    android:textColor="@color/tv_status_inactive"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="#1AFFFFFF" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🛡️"
+                                android:textSize="18sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ad Blocking"
+                                    android:textColor="@color/tv_text_muted"
+                                    android:textSize="11sp" />
+
+                                <TextView
+                                    android:id="@+id/txtHomeAdBlockStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="● On (Local Shield)"
+                                    android:textColor="@color/tv_status_active"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Card 2: Current DNS -->
+                    <LinearLayout
+                        android:id="@+id/cardCurrentDns"
+                        android:layout_width="0dp"
+                        android:layout_height="130dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_card_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Current DNS"
+                            android:textColor="@color/tv_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtHomeCurrentDnsName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="VortexShield DNS"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtHomeCurrentDnsIps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:text="94.140.14.14 / 94.140.15.15"
+                            android:textColor="@color/tv_focus_stroke_bright"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <!-- Card 3: Network -->
+                    <LinearLayout
+                        android:id="@+id/cardNetworkInfo"
+                        android:layout_width="0dp"
+                        android:layout_height="130dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_card_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Network"
+                            android:textColor="@color/tv_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtHomeNetworkType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="📶 Wi-Fi"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtHomeNetworkIp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="192.168.1.86"
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Action Buttons Row (D-Pad Purple Focus) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnHomeChangeDns"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_btn_primary"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:text="⛶  Change DNS"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnHomeTestConnection"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_btn_secondary"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:text="⏱  Test Connection"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnHomeViewFeatures"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/tv_focus_btn_secondary"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:text="⭐  View Features"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnHomeRestoreDefault"
+                        android:layout_width="0dp"
+                        android:layout_height="54dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/btn_disconnect_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:text="🛑  Restore Default"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- ================= SCREEN 2: DNS SERVERS LIBRARY ================= -->
+        <LinearLayout
+            android:id="@+id/screenServers"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Category Filter Pills -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/chipAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/tv_chip_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="All"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/chipAdBlock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/tv_chip_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Ad Blocker"
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/chipPrivacy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/tv_chip_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Privacy"
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/chipFamily"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/tv_chip_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Family"
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/chipGaming"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/tv_chip_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Performance"
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvServerList"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="14dp"
+                android:layout_weight="1"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_dns_server_tv" />
+
+            <!-- Manual Custom Entry Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/tv_focus_card_selector"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <EditText
+                    android:id="@+id/etQuickCustomDns"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/input_bg_selector"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:hint="Enter custom DNS (IP or DoH URL) e.g. 94.140.14.14"
+                    android:inputType="textUri"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="@color/tv_text_muted"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnQuickApplyCustom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/tv_focus_btn_primary"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="Apply Custom"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ================= SCREEN 3: NETWORK DIAGNOSTICS ================= -->
+        <LinearLayout
+            android:id="@+id/screenNetwork"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="520dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/tv_focus_card_selector"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp">
+
+                <!-- Big Speed Gauge Circle Representation -->
+                <LinearLayout
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"
+                    android:background="@drawable/status_indicator_connected"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtDiagPingNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#0B0F19"
+                        android:textSize="36sp"
+                        android:textStyle="bold"
+                        tools:text="18" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ms Latency"
+                        android:textColor="#0B0F19"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📥 Download"
+                            android:textColor="@color/tv_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="85.2 Mbps"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📤 Upload"
+                            android:textColor="@color/tv_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="42.6 Mbps"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📶 Ping"
+                            android:textColor="@color/tv_text_muted"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtDiagPingText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/tv_status_active"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="18 ms" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtDiagStatusSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="DNS is responding optimally with zero packet drop."
+                    android:textColor="@color/tv_status_active"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnDiagTestAgain"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/tv_focus_btn_primary"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:paddingStart="28dp"
+                    android:paddingEnd="28dp"
+                    android:text="⏱  Test Again"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ================= SCREEN 4: FEATURES ================= -->
+        <LinearLayout
+            android:id="@+id/screenFeatures"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Feature 1 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/tv_focus_card_selector"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Ad Blocking"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Block ads and trackers at the DNS level across all apps on your TV."
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Feature 2 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/tv_focus_card_selector"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👨‍👩‍👧‍👦"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Family Filter"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Block adult and unsafe content automatically to keep family safe."
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Feature 3 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/tv_focus_card_selector"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Faster Streaming"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Use low-latency Anycast DNS for faster lookups and zero buffer lag."
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Feature 4 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="180dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/tv_focus_card_selector"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔒"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Privacy"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Prevent ISPs from logging your streaming habits and browsing data."
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ================= SCREEN 5: SETTINGS ================= -->
+        <LinearLayout
+            android:id="@+id/screenSettings"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/tv_focus_card_selector"
                 android:orientation="vertical"
                 android:padding="20dp">
 
+                <!-- Setting 1 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <View
-                        android:id="@+id/viewStatusDot"
-                        android:layout_width="12dp"
-                        android:layout_height="12dp"
-                        android:background="@drawable/status_indicator_disconnected" />
-
-                    <TextView
-                        android:id="@+id/txtStatusHeader"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:text="@string/status_disconnected"
-                        android:textColor="@color/danger_red"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1" />
-
-                    <TextView
-                        android:id="@+id/txtProtectionBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="#20FF5C5C"
-                        android:paddingStart="10dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="10dp"
-                        android:paddingBottom="4dp"
-                        android:text="PROTECTION DISABLED"
-                        android:textColor="@color/danger_red"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Active Profile &amp; Upstream DNS"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/txtActiveDnsName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="VortexShield DNS"
-                    android:textColor="@color/soft_white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtActiveDnsServers"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@color/emerald"
-                    android:textSize="14sp"
-                    tools:text="94.140.14.14  •  94.140.15.15  (IPv6: 2a10:50c0::ad1:ff)" />
-
-                <!-- Action Buttons: One-Tap Connect & Disconnect -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnConnect"
-                        android:layout_width="0dp"
-                        android:layout_height="50dp"
                         android:layout_weight="1"
-                        android:background="@drawable/btn_accent_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:text="@string/btn_connect"
-                        android:textColor="@color/obsidian"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Auto Apply on Boot"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Use selected DNS automatically every time the TV starts"
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <Button
-                        android:id="@+id/btnDisconnect"
-                        android:layout_width="0dp"
-                        android:layout_height="50dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/btn_disconnect_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:text="@string/btn_disconnect"
-                        android:textColor="@color/soft_white"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:visibility="gone"
-                        tools:visibility="visible" />
-
-                    <Button
-                        android:id="@+id/btnQuickSpeedTest"
+                        android:id="@+id/btnSettingBoot"
                         android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/btn_secondary_selector"
+                        android:layout_height="40dp"
+                        android:background="@drawable/tv_focus_btn_secondary"
                         android:focusable="true"
                         android:focusableInTouchMode="true"
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"
-                        android:text="⚡ Benchmark"
-                        android:textColor="@color/soft_white"
-                        android:textSize="14sp" />
+                        android:text="ENABLED ✓"
+                        android:textColor="@color/tv_status_active"
+                        android:textSize="13sp" />
                 </LinearLayout>
 
-                <!-- Live Metrics Grid -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#1AFFFFFF" />
+
+                <!-- Setting 2 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@color/obsidian"
-                        android:orientation="vertical"
-                        android:padding="12dp">
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Threats Blocked"
-                            android:textColor="@color/muted_gray"
-                            android:textSize="11sp" />
-
-                        <TextView
-                            android:id="@+id/txtStatThreats"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="0"
-                            android:textColor="@color/mint"
-                            android:textSize="20sp"
+                            android:text="Threat Protection &amp; Ad Blocker Shield"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Blocks malware, telemetry, and tracking queries on device"
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="12sp" />
                     </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnSettingThreat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/tv_focus_btn_secondary"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="ACTIVE ✓"
+                        android:textColor="@color/tv_status_active"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#1AFFFFFF" />
+
+                <!-- Setting 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:background="@color/obsidian"
-                        android:orientation="vertical"
-                        android:padding="12dp">
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Queries Processed"
-                            android:textColor="@color/muted_gray"
-                            android:textSize="11sp" />
-
-                        <TextView
-                            android:id="@+id/txtStatQueries"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="0"
-                            android:textColor="@color/soft_white"
-                            android:textSize="20sp"
+                            android:text="Reset to Default (DHCP)"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Disconnect VPN and restore original ISP network DNS"
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="12sp" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="@color/obsidian"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Response Latency"
-                            android:textColor="@color/muted_gray"
-                            android:textSize="11sp" />
-
-                        <TextView
-                            android:id="@+id/txtStatLatency"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="-- ms"
-                            android:textColor="@color/emerald"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
+                    <Button
+                        android:id="@+id/btnSettingReset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/btn_disconnect_selector"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="Reset to Default"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
+        </LinearLayout>
 
-            <!-- Profiles Carousel -->
+        <!-- ================= SCREEN 6: ABOUT ================= -->
+        <LinearLayout
+            android:id="@+id/screenAbout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:contentDescription="Resolvia DNS TV"
+                android:src="@drawable/ic_logo_resolvia" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="DNS PROFILES (ONE-TAP SWITCH)"
-                android:textColor="@color/soft_white"
-                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:text="Resolvia DNS TV"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Switch profiles instantly for Gaming, Ad Blocking, Privacy, or Family safe browsing"
-                android:textColor="@color/muted_gray"
-                android:textSize="12sp" />
+                android:layout_marginTop="4dp"
+                android:text="Version 1.0.0 (Release)"
+                android:textColor="@color/tv_focus_stroke"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvDashboardPresets"
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:clipToPadding="false"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_dns_preset" />
-        </LinearLayout>
+                android:text="A simple DNS &amp; Ad Blocker for Android TV.\nFaster, safer and a cleaner streaming experience."
+                android:textAlignment="center"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp" />
 
-        <!-- ================= PAGE 2: SPEED BENCHMARK ================= -->
-        <LinearLayout
-            android:id="@+id/sectionBenchmark"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/card_bg_selector"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="DNS Server Speed Benchmark"
-                            android:textColor="@color/soft_white"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Test live latency, packet loss, and lookup speed across popular providers"
-                            android:textColor="@color/muted_gray"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <Button
-                        android:id="@+id/btnRunBenchmark"
-                        android:layout_width="wrap_content"
-                        android:layout_height="46dp"
-                        android:background="@drawable/btn_accent_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
-                        android:text="⚡ TEST SERVERS"
-                        android:textColor="@color/obsidian"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Recommendation Banner -->
-                <LinearLayout
-                    android:id="@+id/boxRecommendation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:background="#153326"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="14dp"
-                    android:visibility="gone"
-                    tools:visibility="visible">
-
-                    <TextView
-                        android:id="@+id/txtRecommendedSummary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textColor="@color/mint"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        tools:text="⭐ Best Latency: Cloudflare Gaming (14 ms). Recommended for your network." />
-
-                    <Button
-                        android:id="@+id/btnApplyRecommended"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/btn_accent_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="APPLY BEST"
-                        android:textColor="@color/obsidian"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvBenchmark"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_benchmark" />
-        </LinearLayout>
-
-        <!-- ================= PAGE 3: PROFILES & CUSTOM DNS ================= -->
-        <LinearLayout
-            android:id="@+id/sectionProfiles"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/card_bg_selector"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Add / Configure Custom Profile"
-                    android:textColor="@color/soft_white"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Supports IPv4, IPv6 addresses, and DNS-over-HTTPS (DoH) endpoints"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="12sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
-
-                    <EditText
-                        android:id="@+id/etCustomName"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Profile Name (e.g. Home Pi-hole)"
-                        android:inputType="text"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-
-                    <EditText
-                        android:id="@+id/etCustomCategory"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Category (Gaming, AdBlock, Privacy, Custom)"
-                        android:inputType="text"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <!-- IPv4 Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <EditText
-                        android:id="@+id/etCustomPrimary"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Primary IPv4 or DoH URL (e.g. 94.140.14.14)"
-                        android:inputType="textUri"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-
-                    <EditText
-                        android:id="@+id/etCustomSecondary"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Secondary IPv4 (e.g. 94.140.15.15)"
-                        android:inputType="textUri"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <!-- IPv6 Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <EditText
-                        android:id="@+id/etCustomIpv6Primary"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Primary IPv6 (e.g. 2a10:50c0::ad1:ff)"
-                        android:inputType="text"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-
-                    <EditText
-                        android:id="@+id/etCustomIpv6Secondary"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/input_bg_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="Secondary IPv6 (Optional)"
-                        android:inputType="text"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:textColor="@color/soft_white"
-                        android:textColorHint="@color/subtle_gray"
-                        android:textSize="14sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:gravity="end"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnSaveCustom"
-                        android:layout_width="wrap_content"
-                        android:layout_height="46dp"
-                        android:background="@drawable/btn_secondary_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp"
-                        android:text="SAVE PROFILE"
-                        android:textColor="@color/soft_white"
-                        android:textSize="13sp" />
-
-                    <Button
-                        android:id="@+id/btnApplyCustom"
-                        android:layout_width="wrap_content"
-                        android:layout_height="46dp"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/btn_accent_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="22dp"
-                        android:paddingEnd="22dp"
-                        android:text="APPLY PROFILE"
-                        android:textColor="@color/obsidian"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ================= PAGE 4: ACTIVITY LOG ================= -->
-        <LinearLayout
-            android:id="@+id/sectionActivity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/card_bg_selector"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Live DNS Activity Log"
-                            android:textColor="@color/soft_white"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Real-time audit of resolved and blocked queries"
-                            android:textColor="@color/muted_gray"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <Button
-                        android:id="@+id/btnPauseLog"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/btn_secondary_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:text="PAUSE"
-                        android:textColor="@color/soft_white"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btnClearLog"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/btn_secondary_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:text="CLEAR"
-                        android:textColor="@color/danger_red"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvActivityLog"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_activity_log" />
-        </LinearLayout>
-
-        <!-- ================= PAGE 5: HEALTH & RULES ================= -->
-        <LinearLayout
-            android:id="@+id/sectionTools"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <!-- Health Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/card_bg_selector"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Connection Health Check"
-                        android:textColor="@color/soft_white"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <Button
-                        android:id="@+id/btnRunHealthCheck"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/btn_accent_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:text="RUN DIAGNOSTIC"
-                        android:textColor="@color/obsidian"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/txtHealthSummary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Tap 'RUN DIAGNOSTIC' to test network interface and DNS health."
-                    android:textColor="@color/mint"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtHealthFix"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textColor="@color/muted_gray"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Network Rules & Auto Detect -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/card_bg_selector"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Network Rules &amp; Automation"
-                    android:textColor="@color/soft_white"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Auto-detect Network Changes (Re-bind seamlessly)"
-                        android:textColor="@color/soft_white"
-                        android:textSize="13sp" />
-
-                    <Button
-                        android:id="@+id/btnToggleAutoNet"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/btn_secondary_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:text="ENABLED"
-                        android:textColor="@color/mint"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Backup &amp; Export Profiles (JSON format)"
-                        android:textColor="@color/soft_white"
-                        android:textSize="13sp" />
-
-                    <Button
-                        android:id="@+id/btnExportProfiles"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:background="@drawable/btn_secondary_selector"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:text="EXPORT JSON"
-                        android:textColor="@color/soft_white"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:layout_marginTop="20dp"
+                android:text="Craact Technologies — Designing the Core of Tomorrow’s Enterprise"
+                android:textColor="@color/tv_text_muted"
+                android:textSize="12sp" />
         </LinearLayout>
 
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</LinearLayout>

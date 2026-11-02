@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep Midnight Background -->
+    <path
+        android:pathData="M0,0h320v180h-320z"
+        android:fillColor="#080C16" />
+
+    <!-- Subtle Radial Glow behind Logo -->
+    <path
+        android:pathData="M160,90m-60,0a60,60 0 1,0 120,0a60,60 0 1,0 -120,0"
+        android:fillColor="#151F3C" />
+
+    <!-- Stylized Shield Shape -->
+    <path
+        android:pathData="M75,50 L115,35 L115,90 C115,120 75,145 75,145 C75,145 35,120 35,90 L35,50 Z"
+        android:fillColor="#11192C"
+        android:strokeColor="#7C4DFF"
+        android:strokeWidth="3.5" />
+
+    <!-- Stylized "R" inside Shield -->
+    <path
+        android:pathData="M52,62 L78,62 C86,62 92,67 92,75 C92,82 86,87 78,87 L52,87 Z M52,87 L74,87 L88,118 L72,118 L60,93 L52,93 Z"
+        android:fillColor="#00E676" />
+
+    <!-- "Resolvia" / "DNS TV" Widescreen Text Accents -->
+    <path
+        android:pathData="M140,75 L280,75"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="16"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M140,105 L240,105"
+        android:strokeColor="#8B5CF6"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+</vector>

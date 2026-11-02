@@ -1,35 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Palette: Resolvia (Craact Technologies) -->
-    <!-- Obsidian: Main background -->
-    <color name="obsidian">#0B0F0E</color>
-    <!-- Charcoal: Cards and panels -->
-    <color name="charcoal">#151C19</color>
-    <color name="charcoal_surface">#1A2320</color>
-    <color name="charcoal_border">#23302B</color>
-    <color name="charcoal_border_light">#2E3D37</color>
+    <!-- Deep Navy / Midnight TV Background -->
+    <color name="tv_bg_dark">#080C16</color>
+    <color name="tv_sidebar_bg">#0C1220</color>
+    <color name="tv_card_bg">#11192C</color>
+    <color name="tv_card_border">#1D2A48</color>
 
-    <!-- Emerald: Primary actions, active states -->
-    <color name="emerald">#00D68F</color>
-    <color name="emerald_pressed">#00BA7C</color>
-    <color name="emerald_surface">#153326</color>
-    <color name="emerald_dim">#1A4032</color>
+    <!-- TV Remote D-Pad Focus: VIBRANT GLOWING PURPLE / VIOLET -->
+    <color name="tv_focus_stroke">#8B5CF6</color>
+    <color name="tv_focus_stroke_bright">#A78BFA</color>
+    <color name="tv_focus_bg">#2A1D4E</color>
+    <color name="tv_focus_glow">#4D7C4DFF</color>
 
-    <!-- Mint: Highlights, success, badges -->
+    <!-- Active Menu Pill -->
+    <color name="tv_menu_active_bg">#6366F1</color>
+    <color name="tv_menu_active_end">#7C4DFF</color>
+    <color name="tv_menu_text_active">#FFFFFF</color>
+    <color name="tv_menu_text_inactive">#94A3B8</color>
+
+    <!-- Status & Badges -->
+    <color name="tv_status_active">#00E676</color>
+    <color name="tv_status_active_bg">#1A00E676</color>
+    <color name="tv_status_inactive">#EF4444</color>
+    <color name="tv_status_inactive_bg">#1AEF4444</color>
+    <color name="tv_warning">#F59E0B</color>
+
+    <!-- Text Palette -->
+    <color name="tv_text_primary">#FFFFFF</color>
+    <color name="tv_text_secondary">#94A3B8</color>
+    <color name="tv_text_muted">#64748B</color>
+
+    <!-- Brand Palette Compatibility -->
+    <color name="obsidian">#080C16</color>
+    <color name="charcoal">#11192C</color>
+    <color name="charcoal_surface">#19233C</color>
+    <color name="charcoal_border">#1D2A48</color>
+    <color name="emerald">#00E676</color>
+    <color name="emerald_pressed">#00C853</color>
     <color name="mint">#A1F5D2</color>
-
-    <!-- Soft white: Headings and main text -->
-    <color name="soft_white">#F2F5F3</color>
-
-    <!-- Muted gray: Secondary text -->
-    <color name="muted_gray">#89958F</color>
-    <color name="subtle_gray">#57635D</color>
-
-    <!-- Status Alert / Danger -->
-    <color name="danger_red">#FF5C5C</color>
-    <color name="danger_surface">#332020</color>
-    <color name="warning_yellow">#FFD166</color>
-
-    <!-- Focus Outline for TV D-Pad navigation -->
-    <color name="tv_focus_stroke">#00D68F</color>
+    <color name="soft_white">#FFFFFF</color>
+    <color name="muted_gray">#94A3B8</color>
+    <color name="danger_red">#EF4444</color>
 </resources>

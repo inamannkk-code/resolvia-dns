@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/tv_focus_card_selector"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="18dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="16dp">
+
+    <!-- Provider Icon Box -->
+    <TextView
+        android:id="@+id/txtServerIcon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="#1E293B"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        tools:text="🛡️" />
+
+    <!-- Details -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtServerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="AdGuard DNS" />
+
+        <TextView
+            android:id="@+id/txtServerDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="13sp"
+            tools:text="Blocks ads, trackers and phishing sites." />
+    </LinearLayout>
+
+    <!-- IPs -->
+    <TextView
+        android:id="@+id/txtServerIps"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:gravity="end"
+        android:textColor="@color/tv_text_secondary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="94.140.14.14\n94.140.15.15" />
+
+    <!-- Active Indicator Badge -->
+    <TextView
+        android:id="@+id/txtActivePill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/tv_chip_selector"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:text="✓ Active"
+        android:textColor="@color/tv_status_active"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- Inactive Radio Placeholder -->
+    <ImageView
+        android:id="@+id/imgInactiveRadio"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:contentDescription="Select"
+        android:src="@drawable/status_indicator_disconnected"
+        android:tint="#475569" />
+
+</LinearLayout>
