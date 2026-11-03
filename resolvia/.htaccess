@@ -9,3 +9,10 @@ AddType application/vnd.android.package-archive .apk
 
 # Direct directory index
 DirectoryIndex index.html
+
+# Rewrite engine: Automatically download APK on /app or /download
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^app/?$ resolvia.apk [L,T=application/vnd.android.package-archive]
+    RewriteRule ^download/?$ resolvia.apk [L,T=application/vnd.android.package-archive]
+</IfModule>

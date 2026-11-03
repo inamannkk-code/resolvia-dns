@@ -5,7 +5,7 @@ const os = require('os');
 
 const PORT = 8080;
 const RESOLVIA_DIR = path.join(__dirname, 'resolvia');
-const APK_PATH = path.join(RESOLVIA_DIR, 'Resolvia_DNS_Manager.apk');
+const APK_PATH = path.join(RESOLVIA_DIR, 'resolvia.apk');
 
 function getLocalIpAddresses() {
   const interfaces = os.networkInterfaces();
@@ -36,14 +36,29 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   let urlPath = req.url.split('?')[0];
 
-  // Direct APK aliases
+  // Direct APK aliases: /app, /app.apk, /resolvia.apk, /download, etc.
   if (
-    urlPath === '/app.apk' ||
-    urlPath === '/dns.apk' ||
+    urlPath === '/app' ||
+    urlPath === '/app/' ||
     urlPath === '/download' ||
+    urlPath === '/download/' ||
+    urlPath === '/app.apk' ||
+    urlPath === '/resolvia.apk' ||
     urlPath === '/Resolvia_DNS_Manager.apk'
   ) {
-    urlPath = '/Resolvia_DNS_Manager.apk';
+    if (fs.existsSync(APK_PATH)) {
+      const stat = fs.statSync(APK_PATH);
+      res.writeHead(200, {
+        'Content-Type': 'application/vnd.android.package-archive',
+        'Content-Length': stat.size,
+        'Content-Disposition': 'attachment; filename="resolvia.apk"',
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet'
+      });
+      fs.createReadStream(APK_PATH).pipe(res);
+      return;
+    }
   }
 
   // Root or /resolvia route
@@ -76,7 +91,7 @@ const server = http.createServer((req, res) => {
     };
 
     if (ext === '.apk') {
-      headers['Content-Disposition'] = 'attachment; filename="Resolvia_DNS_Manager.apk"';
+      headers['Content-Disposition'] = 'attachment; filename="resolvia.apk"';
       headers['Accept-Ranges'] = 'bytes';
     }
 
@@ -110,9 +125,10 @@ server.listen(PORT, '0.0.0.0', () => {
   for (const item of ips) {
     console.log(`  http://${item.address}:${PORT}   (${item.name})`);
   }
-  console.log(`\nDirect APK Download Link:`);
+  console.log(`\nAuto-Download URLs:`);
+  console.log(`  http://localhost:${PORT}/app`);
   for (const item of ips) {
-    console.log(`  http://${item.address}:${PORT}/app.apk`);
+    console.log(`  http://${item.address}:${PORT}/app`);
   }
   console.log(`\n================================================================\n`);
 });
