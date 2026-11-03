@@ -4,7 +4,8 @@ const path = require('path');
 const os = require('os');
 
 const PORT = 8080;
-const APK_PATH = path.join(__dirname, 'dist', 'Resolvia_DNS_Manager.apk');
+const RESOLVIA_DIR = path.join(__dirname, 'resolvia');
+const APK_PATH = path.join(RESOLVIA_DIR, 'Resolvia_DNS_Manager.apk');
 
 function getLocalIpAddresses() {
   const interfaces = os.networkInterfaces();
@@ -21,226 +22,91 @@ function getLocalIpAddresses() {
   return addresses;
 }
 
-const server = http.createServer((req, res) => {
-  const urlPath = req.url.split('?')[0];
+const MIME_TYPES = {
+  '.html': 'text/html; charset=UTF-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.apk': 'application/vnd.android.package-archive',
+  '.css': 'text/css',
+  '.js': 'application/javascript'
+};
 
-  // Direct APK download routes
+const server = http.createServer((req, res) => {
+  let urlPath = req.url.split('?')[0];
+
+  // Direct APK aliases
   if (
-    urlPath === '/Resolvia_DNS_Manager.apk' ||
-    urlPath === '/DNS_TV_Quick.apk' ||
     urlPath === '/app.apk' ||
     urlPath === '/dns.apk' ||
-    urlPath === '/resolvia.apk' ||
-    urlPath === '/download'
+    urlPath === '/download' ||
+    urlPath === '/Resolvia_DNS_Manager.apk'
   ) {
-    if (!fs.existsSync(APK_PATH)) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      return res.end('APK file not found. Please build the APK first.');
-    }
-
-    const stat = fs.statSync(APK_PATH);
-    res.writeHead(200, {
-      'Content-Type': 'application/vnd.android.package-archive',
-      'Content-Length': stat.size,
-      'Content-Disposition': 'attachment; filename="Resolvia_DNS_Manager.apk"',
-      'Cache-Control': 'no-cache',
-      'Accept-Ranges': 'bytes'
-    });
-
-    const readStream = fs.createReadStream(APK_PATH);
-    return readStream.pipe(res);
+    urlPath = '/resolvia/Resolvia_DNS_Manager.apk';
   }
 
-  // Home Page (TV Browser & Mobile Responsive UI)
-  const ips = getLocalIpAddresses();
-  const primaryIp = ips.length > 0 ? ips[0].address : '127.0.0.1';
-  const apkSizeMb = fs.existsSync(APK_PATH)
-    ? (fs.statSync(APK_PATH).size / (1024 * 1024)).toFixed(2)
-    : '6.7';
+  // Root or /resolvia route
+  if (urlPath === '/' || urlPath === '/resolvia' || urlPath === '/resolvia/') {
+    urlPath = '/resolvia/index.html';
+  }
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resolvia DNS Manager — Craact Technologies</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #0B0F0E;
-      color: #F2F5F3;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
-      text-align: center;
-    }
-    .card {
-      background: #151C19;
-      border: 1px solid #23302B;
-      border-radius: 16px;
-      padding: 36px 28px;
-      max-width: 620px;
-      width: 100%;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
-    }
-    .badge {
-      display: inline-block;
-      background: #153326;
-      color: #A1F5D2;
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(0, 214, 143, 0.25);
-    }
-    h1 {
-      font-size: 34px;
-      margin-bottom: 6px;
-      font-weight: 800;
-      color: #F2F5F3;
-      letter-spacing: -0.5px;
-    }
-    .tagline {
-      color: #00D68F;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .craact {
-      color: #89958F;
-      font-size: 13px;
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-    .btn-download {
-      display: inline-block;
-      background: #00D68F;
-      color: #0B0F0E;
-      font-size: 18px;
-      font-weight: 800;
-      padding: 16px 44px;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
-    .btn-download:hover, .btn-download:focus {
-      background: #A1F5D2;
-      border-color: #F2F5F3;
-      transform: scale(1.03);
-      outline: none;
-    }
-    .info-box {
-      margin-top: 26px;
-      background: #101614;
-      border: 1px solid #23302B;
-      border-radius: 12px;
-      padding: 18px;
-      text-align: left;
-    }
-    .info-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #00D68F;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .direct-url {
-      font-family: monospace;
-      font-size: 16px;
-      color: #A1F5D2;
-      background: #0B0F0E;
-      padding: 10px 14px;
-      border-radius: 8px;
-      word-break: break-all;
-      display: block;
-      margin-bottom: 12px;
-      border: 1px solid #23302B;
-    }
-    .features-list {
-      margin-top: 20px;
-      text-align: left;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 13px;
-      color: #89958F;
-    }
-    .features-list span {
-      color: #F2F5F3;
-      font-weight: 600;
-    }
-    .step-list {
-      color: #89958F;
-      font-size: 13px;
-      line-height: 1.6;
-      margin-left: 20px;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="badge">ANDROID TV &bull; GOOGLE TV &bull; MOBILE &bull; TABLET</div>
-    <h1>Resolvia</h1>
-    <div class="tagline">DNS Manager</div>
-    <p class="craact">A product of Craact Technologies — Designing the Core of Tomorrow’s Enterprise</p>
+  // Strip leading slash for path join
+  const relativePath = urlPath.startsWith('/') ? urlPath.slice(1) : urlPath;
+  const filePath = path.join(__dirname, relativePath);
 
-    <a href="/app.apk" class="btn-download" autofocus tabindex="1">
-      &darr; DOWNLOAD RESOLVIA (${apkSizeMb} MB)
-    </a>
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    const ext = path.extname(filePath).toLowerCase();
+    const mime = MIME_TYPES[ext] || 'application/octet-stream';
+    const stat = fs.statSync(filePath);
 
-    <div class="info-box">
-      <div class="info-title">Direct URL for "Downloader" App or Browser</div>
-      <code class="direct-url">http://${primaryIp}:${PORT}/app.apk</code>
-      <ol class="step-list">
-        <li>On your TV / Mobile, open the <strong>Downloader</strong> app or web browser.</li>
-        <li>Enter the URL above and click <strong>Go</strong>.</li>
-        <li>The APK will download directly and prompt you to install.</li>
-      </ol>
-    </div>
+    const headers = {
+      'Content-Type': mime,
+      'Content-Length': stat.size,
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      // Ensure undiscoverable headers across all web servers
+      'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet'
+    };
 
-    <div class="features-list">
-      <div>&check; <span>One-Tap Connect</span> &amp; Restore</div>
-      <div>&check; <span>Speed Benchmark</span> &amp; Recommend</div>
-      <div>&check; <span>IPv4 &amp; IPv6</span> &amp; DoH Support</div>
-      <div>&check; <span>Threat Protection</span> Shield</div>
-      <div>&check; <span>Live Activity Log</span> &amp; Auditing</div>
-      <div>&check; <span>Auto-Boot</span> &amp; Network Rules</div>
-    </div>
-  </div>
-</body>
-</html>`;
+    if (ext === '.apk') {
+      headers['Content-Disposition'] = 'attachment; filename="Resolvia_DNS_Manager.apk"';
+      headers['Accept-Ranges'] = 'bytes';
+    }
 
-  res.writeHead(200, {
-    'Content-Type': 'text/html; charset=UTF-8',
-    'Cache-Control': 'no-cache'
-  });
-  res.end(html);
+    res.writeHead(200, headers);
+    fs.createReadStream(filePath).pipe(res);
+    return;
+  }
+
+  // Fallback to resolvia/index.html
+  const fallbackHtml = path.join(RESOLVIA_DIR, 'index.html');
+  if (fs.existsSync(fallbackHtml)) {
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet'
+    });
+    fs.createReadStream(fallbackHtml).pipe(res);
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('404 Not Found');
 });
 
 server.listen(PORT, '0.0.0.0', () => {
   const ips = getLocalIpAddresses();
-  console.log(`\n======================================================`);
-  console.log(`Resolvia Download Server is ACTIVE on port ${PORT}!`);
-  console.log(`Craact Technologies — Designing the Core of Tomorrow's Enterprise`);
-  console.log(`======================================================\n`);
-  console.log(`Direct APK Download Link:`);
+  console.log(`\n================================================================`);
+  console.log(`Resolvia Web Server is LIVE on port ${PORT}!`);
+  console.log(`Path: /resolvia (craact.com/resolvia)`);
+  console.log(`Completely Undiscoverable: <meta robots="noindex, nofollow">`);
+  console.log(`================================================================\n`);
+  console.log(`Web Page (Local Browser & TV):`);
   for (const item of ips) {
-    console.log(`  http://${item.address}:${PORT}/app.apk   (${item.name})`);
+    console.log(`  http://${item.address}:${PORT}/resolvia   (${item.name})`);
   }
-  console.log(`\nWeb Page:`);
+  console.log(`\nDirect APK Download Link:`);
   for (const item of ips) {
-    console.log(`  http://${item.address}:${PORT}   (${item.name})`);
+    console.log(`  http://${item.address}:${PORT}/resolvia/Resolvia_DNS_Manager.apk`);
   }
-  console.log(`\n======================================================\n`);
+  console.log(`\n================================================================\n`);
 });

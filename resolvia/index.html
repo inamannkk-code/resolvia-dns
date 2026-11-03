@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Completely Undiscoverable: Block all search engine spiders and scrapers -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Resolvia DNS Manager — Download APK | Craact Technologies</title>
+  <link rel="icon" type="image/jpeg" href="ic_logo_resolvia.jpg">
+
+  <style>
+    /* ==========================================================================
+       RESOLVIA ENTERPRISE DESIGN SYSTEM (Craact Technologies)
+       Obsidian: #0B0F0E | Charcoal: #151C19 | Emerald: #00D68F | Mint: #A1F5D2
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #0B0F0E;
+      --bg-charcoal: #151C19;
+      --bg-charcoal-card: #18221E;
+      --border-subtle: #23302B;
+      --border-focus: #00D68F;
+      --accent-emerald: #00D68F;
+      --accent-emerald-hover: #00BA7C;
+      --accent-mint: #A1F5D2;
+      --text-white: #F2F5F3;
+      --text-muted: #89958F;
+      --text-dim: #55625B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 680px;
+      padding: 32px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Brand Header */
+    .brand-container {
+      margin-bottom: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-banner {
+      max-width: 240px;
+      width: 85%;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 214, 143, 0.08);
+      border: 1px solid rgba(0, 214, 143, 0.25);
+      color: var(--accent-mint);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+    }
+
+    .craact-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 32px 24px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      position: relative;
+    }
+
+    .app-icon-wrap {
+      width: 80dp;
+      height: 80dp;
+      max-width: 84px;
+      max-height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .app-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    /* Download Button */
+    .btn-download-container {
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--accent-emerald);
+      color: #0B0F0E;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 16px 28px;
+      border-radius: 14px;
+      width: 100%;
+      border: 2px solid transparent;
+      transition: all 0.15s ease-in-out;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 214, 143, 0.25);
+    }
+
+    .btn-download:hover, .btn-download:focus {
+      background: var(--accent-mint);
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 214, 143, 0.35);
+      outline: none;
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+      background: var(--accent-emerald-hover);
+    }
+
+    .btn-download svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .file-meta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+
+    /* Spec Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .spec-item {
+      background: var(--bg-charcoal-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .spec-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .spec-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    /* Features Grid */
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .feature-chip {
+      background: rgba(161, 245, 210, 0.04);
+      border: 1px solid rgba(161, 245, 210, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-chip span {
+      color: var(--accent-emerald);
+      font-weight: bold;
+    }
+
+    /* TV & Mobile Setup Helper */
+    .helper-box {
+      margin-top: 24px;
+      background: #101614;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+    }
+
+    .helper-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .direct-url {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--accent-mint);
+      word-break: break-all;
+      display: block;
+      margin: 8px 0 12px;
+    }
+
+    .steps {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+      padding-left: 18px;
+    }
+
+    .steps li {
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+      .specs-grid, .features-list {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- Header Logo & Identity -->
+    <header class="brand-container">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Enterprise TV &amp; Mobile DNS Manager
+      </div>
+      <img src="banner_resolvia.png" alt="Resolvia DNS Manager" class="brand-banner">
+      <p class="craact-tagline">A product of Craact Technologies — Designing the Core of Tomorrow’s Enterprise</p>
+    </header>
+
+    <!-- Main Download Card -->
+    <main class="card">
+      <div class="app-icon-wrap">
+        <img src="ic_logo_resolvia.jpg" alt="Resolvia Icon" class="app-icon">
+      </div>
+
+      <h1>Resolvia DNS Manager</h1>
+      <p class="hero-desc">
+        Ultra-lightweight, high-speed custom DNS switcher and local tracker blocker designed for Android TV, Fire TV, and Android mobile devices.
+      </p>
+
+      <!-- Primary Action Button -->
+      <div class="btn-download-container">
+        <a href="Resolvia_DNS_Manager.apk" class="btn-download" download="Resolvia_DNS_Manager.apk">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Resolvia APK
+        </a>
+        <div class="file-meta">
+          <span>Version: 1.0.0</span>
+          <span>&bull;</span>
+          <span>Size: ~6.7 MB</span>
+          <span>&bull;</span>
+          <span>Build: Stable</span>
+        </div>
+      </div>
+
+      <!-- Specs Grid -->
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Target Platform</div>
+          <div class="spec-val">Android TV, Fire TV &amp; Mobile</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Min Requirement</div>
+          <div class="spec-val">Android 5.0+ (API 21 to 35+)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Tunnel Architecture</div>
+          <div class="spec-val">Native Split-Tunnel VpnService</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Root Requirement</div>
+          <div class="spec-val">No Root Needed (0ms Local)</div>
+        </div>
+      </div>
+
+      <!-- Feature Chips -->
+      <div class="features-list">
+        <div class="feature-chip"><span>&check;</span> 0ms Local Threat Shield</div>
+        <div class="feature-chip"><span>&check;</span> Dual-Stack IPv4 &amp; IPv6</div>
+        <div class="feature-chip"><span>&check;</span> D-Pad Remote Navigation</div>
+        <div class="feature-chip"><span>&check;</span> Auto-Start on TV Boot</div>
+        <div class="feature-chip"><span>&check;</span> Speed Benchmark &amp; Pick</div>
+        <div class="feature-chip"><span>&check;</span> Full Wire 4K Video Speed</div>
+      </div>
+
+      <!-- TV Installation Helper (Downloader App) -->
+      <section class="helper-box">
+        <div class="helper-title">
+          <span>📺</span> Direct Download on Android TV / Fire TV
+        </div>
+        <code class="direct-url" id="directTvUrl">http://craact.com/resolvia/Resolvia_DNS_Manager.apk</code>
+        <ol class="steps">
+          <li>Open the <strong>Downloader</strong> app (by AFTVnews) on your TV.</li>
+          <li>Enter the URL above in the address bar and press <strong>Go</strong>.</li>
+          <li>Click <strong>Install</strong> when prompted to launch Resolvia on your TV.</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; Craact Technologies. All rights reserved.</p>
+      <p style="margin-top: 4px; color: var(--text-dim);">Confidential Enterprise Build &bull; Unauthorized Distribution Restricted</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Dynamically update the direct download URL with the current host origin
+    (function() {
+      try {
+        var el = document.getElementById('directTvUrl');
+        if (el && window.location.origin) {
+          var cleanPath = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '');
+          el.innerText = window.location.origin + cleanPath + '/Resolvia_DNS_Manager.apk';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+</body>
+</html>
