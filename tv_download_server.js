@@ -43,28 +43,35 @@ const server = http.createServer((req, res) => {
     urlPath === '/download' ||
     urlPath === '/Resolvia_DNS_Manager.apk'
   ) {
-    urlPath = '/resolvia/Resolvia_DNS_Manager.apk';
+    urlPath = '/Resolvia_DNS_Manager.apk';
   }
 
   // Root or /resolvia route
   if (urlPath === '/' || urlPath === '/resolvia' || urlPath === '/resolvia/') {
-    urlPath = '/resolvia/index.html';
+    urlPath = '/index.html';
   }
 
-  // Strip leading slash for path join
-  const relativePath = urlPath.startsWith('/') ? urlPath.slice(1) : urlPath;
-  const filePath = path.join(__dirname, relativePath);
+  // Strip leading slash
+  let cleanRel = urlPath.startsWith('/') ? urlPath.slice(1) : urlPath;
+  if (cleanRel.startsWith('resolvia/')) {
+    cleanRel = cleanRel.replace(/^resolvia\//, '');
+  }
 
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-    const ext = path.extname(filePath).toLowerCase();
+  // Check in resolvia folder first, then root folder
+  let targetFile = path.join(RESOLVIA_DIR, cleanRel);
+  if (!fs.existsSync(targetFile) || !fs.statSync(targetFile).isFile()) {
+    targetFile = path.join(__dirname, cleanRel);
+  }
+
+  if (fs.existsSync(targetFile) && fs.statSync(targetFile).isFile()) {
+    const ext = path.extname(targetFile).toLowerCase();
     const mime = MIME_TYPES[ext] || 'application/octet-stream';
-    const stat = fs.statSync(filePath);
+    const stat = fs.statSync(targetFile);
 
     const headers = {
       'Content-Type': mime,
       'Content-Length': stat.size,
       'Cache-Control': 'no-cache, no-store, must-revalidate',
-      // Ensure undiscoverable headers across all web servers
       'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet'
     };
 
@@ -74,7 +81,7 @@ const server = http.createServer((req, res) => {
     }
 
     res.writeHead(200, headers);
-    fs.createReadStream(filePath).pipe(res);
+    fs.createReadStream(targetFile).pipe(res);
     return;
   }
 
@@ -97,16 +104,15 @@ server.listen(PORT, '0.0.0.0', () => {
   const ips = getLocalIpAddresses();
   console.log(`\n================================================================`);
   console.log(`Resolvia Web Server is LIVE on port ${PORT}!`);
-  console.log(`Path: /resolvia (craact.com/resolvia)`);
-  console.log(`Completely Undiscoverable: <meta robots="noindex, nofollow">`);
+  console.log(`Open in Browser: http://localhost:${PORT}`);
   console.log(`================================================================\n`);
-  console.log(`Web Page (Local Browser & TV):`);
+  console.log(`Local Network URLs:`);
   for (const item of ips) {
-    console.log(`  http://${item.address}:${PORT}/resolvia   (${item.name})`);
+    console.log(`  http://${item.address}:${PORT}   (${item.name})`);
   }
   console.log(`\nDirect APK Download Link:`);
   for (const item of ips) {
-    console.log(`  http://${item.address}:${PORT}/resolvia/Resolvia_DNS_Manager.apk`);
+    console.log(`  http://${item.address}:${PORT}/app.apk`);
   }
   console.log(`\n================================================================\n`);
 });

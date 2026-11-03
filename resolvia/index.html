@@ -8,34 +8,43 @@
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Resolvia — Autonomous DNS Engine &amp; Ad Blocker | Craact Technologies</title>
+  <title>Resolvia — Smart TV DNS &amp; Ad Blocker | Craact Technologies</title>
   <link rel="icon" type="image/jpeg" href="ic_logo_resolvia.jpg">
 
   <style>
     /* ==========================================================================
-       RESOLVIA ENTERPRISE DESIGN SYSTEM (Craact Technologies)
-       Inspired by Apple Keynote, Google Material 3, and Anthropic Claude design
+       RESOLVIA SAAS DESIGN SYSTEM — LIGHT THEME (Craact Technologies)
+       Inspired by Linear, Stripe, Raycast & Apple Light Mode aesthetics
        ========================================================================== */
     :root {
-      --bg-dark: #060908;
-      --bg-surface: #0B0F0E;
-      --bg-card: #121815;
-      --bg-card-hover: #17201C;
-      --border-subtle: #1C2621;
-      --border-light: #2A3831;
-      --border-focus: #00D68F;
+      --bg-canvas: #FAFAFB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F5F7;
+      --bg-muted: #ECEEF2;
       
-      --accent-emerald: #00D68F;
-      --accent-emerald-glow: rgba(0, 214, 143, 0.25);
-      --accent-mint: #A1F5D2;
-      --accent-purple: #8B5CF6;
-      --accent-purple-glow: rgba(139, 92, 246, 0.3);
+      --border-subtle: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --border-focus: #8B5CF6;
 
-      --text-main: #F2F5F3;
-      --text-muted: #89958F;
-      --text-dim: #505C55;
+      --text-heading: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
 
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --accent-primary: #4F46E5;
+      --accent-primary-hover: #4338CA;
+      --accent-primary-light: #EEF2FF;
+      --accent-purple: #7C3AED;
+      --accent-purple-light: #F5F3FF;
+      --accent-emerald: #059669;
+      --accent-emerald-light: #ECFDF5;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 20px 40px -4px rgba(15, 23, 42, 0.12), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -50,52 +59,49 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: var(--font-stack);
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: var(--font-sans);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 214, 143, 0.12), transparent 70%),
-        radial-gradient(circle 600px at 80% 20%, rgba(139, 92, 246, 0.06), transparent 60%);
-      background-attachment: fixed;
     }
 
-    /* Ambient Lighting Elements */
-    .glow-orb {
+    /* Ambient Subtle Background Gradients */
+    .bg-gradient-header {
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 1000px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(0, 214, 143, 0.08) 0%, rgba(6, 9, 8, 0) 70%);
+      width: 100vw;
+      height: 580px;
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 40%, rgba(250, 250, 251, 0) 80%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Navigation Bar (Glassmorphic) */
+    /* SaaS Navbar */
     nav {
       position: sticky;
       top: 0;
       width: 100%;
-      background: rgba(6, 9, 8, 0.75);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
-      z-index: 100;
+      z-index: 1000;
       display: flex;
       justify-content: center;
     }
 
     .nav-inner {
       width: 100%;
-      max-width: 1140px;
-      height: 70px;
+      max-width: 1200px;
+      height: 72px;
       padding: 0 24px;
       display: flex;
       align-items: center;
@@ -109,75 +115,84 @@
       text-decoration: none;
     }
 
-    .nav-logo-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border-light);
+    .nav-brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      object-fit: cover;
     }
 
-    .nav-brand-text {
+    .nav-brand-title {
       font-size: 19px;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--text-heading);
       letter-spacing: -0.4px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .nav-badge-craact {
-      font-size: 10px;
-      font-weight: 700;
+    .nav-brand-badge {
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      padding: 2px 7px;
+      background: var(--bg-subtle);
+      padding: 2px 8px;
       border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      border: 1px solid var(--border-subtle);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text-main);
+      color: var(--text-heading);
     }
 
-    .btn-nav-download {
-      background: var(--accent-emerald);
-      color: #060908;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 18px;
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav-primary {
+      background: var(--text-heading);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 20px;
       border-radius: 999px;
       text-decoration: none;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .btn-nav-download:hover {
-      background: var(--accent-mint);
-      transform: scale(1.03);
+    .btn-nav-primary:hover {
+      background: #1E293B;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
     }
 
     /* Main Container */
     main {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1200px;
       padding: 60px 24px 100px;
       z-index: 1;
       display: flex;
@@ -188,49 +203,46 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      max-width: 860px;
-      margin: 0 auto 50px;
+      max-width: 900px;
+      margin: 0 auto 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .hero-eyebrow {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 214, 143, 0.08);
-      border: 1px solid rgba(0, 214, 143, 0.25);
-      color: var(--accent-mint);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding: 5px 14px;
+      background: var(--accent-primary-light);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      color: var(--accent-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 22px;
-      animation: pulseGlow 4s infinite alternate;
+      margin-bottom: 24px;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
+    .badge-pulse {
+      width: 8px;
+      height: 8px;
       background: var(--accent-emerald);
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
     }
 
     .hero-title {
-      font-size: 56px;
-      font-weight: 900;
-      letter-spacing: -1.8px;
-      line-height: 1.08;
-      margin-bottom: 20px;
-      color: #FFFFFF;
+      font-size: 58px;
+      font-weight: 850;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      color: var(--text-heading);
+      margin-bottom: 22px;
     }
 
-    .hero-title span {
-      background: linear-gradient(135deg, #FFFFFF 30%, var(--accent-mint) 70%, var(--accent-emerald) 100%);
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -239,9 +251,9 @@
       font-size: 19px;
       font-weight: 400;
       color: var(--text-muted);
-      line-height: 1.55;
-      max-width: 660px;
-      margin-bottom: 34px;
+      line-height: 1.6;
+      max-width: 720px;
+      margin-bottom: 36px;
     }
 
     .hero-cta-group {
@@ -250,851 +262,988 @@
       justify-content: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .btn-hero-primary {
-      background: var(--accent-emerald);
-      color: #060908;
-      font-size: 17px;
-      font-weight: 800;
-      padding: 16px 36px;
-      border-radius: 14px;
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 15px 32px;
+      border-radius: 12px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 30px var(--accent-emerald-glow);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      border: 2px solid transparent;
     }
 
     .btn-hero-primary:hover {
-      background: var(--accent-mint);
-      border-color: #FFFFFF;
+      background: var(--accent-primary-hover);
       transform: translateY(-2px);
-      box-shadow: 0 14px 40px rgba(0, 214, 143, 0.4);
-    }
-
-    .btn-hero-primary svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 2.6;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
     }
 
     .btn-hero-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
       font-size: 16px;
       font-weight: 600;
-      padding: 16px 28px;
-      border-radius: 14px;
+      padding: 15px 28px;
+      border-radius: 12px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
     }
 
     .btn-hero-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--accent-emerald);
-      color: var(--text-white);
+      background: var(--bg-subtle);
+      border-color: #94A3B8;
+      transform: translateY(-1px);
     }
 
-    .hero-meta {
-      font-size: 12.5px;
-      color: var(--text-dim);
+    .hero-proof {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-family: monospace;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    /* Product Showcase Screen (Apple Style Hardware & Bezel) */
-    .showcase-container {
+    .proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proof-item svg {
+      color: var(--accent-emerald);
+    }
+
+    /* Product Showcase Frame (SaaS Hero Visual) */
+    .showcase-wrapper {
       width: 100%;
-      margin: 30px auto 90px;
-      position: relative;
+      margin-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .tv-bezel {
-      background: #0B0E14;
-      border: 2px solid #232C3E;
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: 
-        0 30px 100px rgba(0, 0, 0, 0.8),
-        0 0 60px rgba(0, 214, 143, 0.08);
+    .showcase-tabs {
+      display: inline-flex;
+      background: #FFFFFF;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-heading);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    .tv-frame {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow-xl);
       position: relative;
       overflow: hidden;
     }
 
-    .tv-screen-mockup {
+    .tv-frame-inner {
       width: 100%;
-      background: #080C16;
-      border-radius: 14px;
-      border: 1px solid #162035;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 24px;
-      text-align: left;
-    }
-
-    /* Mockup UI Inside TV */
-    .mock-sidebar {
-      background: #0C1220;
       border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .mock-nav-item {
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #94A3B8;
+      overflow: hidden;
+      background: #0B0F0E;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      aspect-ratio: 16 / 9;
+      position: relative;
     }
 
-    .mock-nav-item.active {
-      background: linear-gradient(90deg, #6366F1, #7C4DFF);
-      color: #FFFFFF;
-      box-shadow: 0 4px 15px rgba(124, 77, 255, 0.35);
+    .tv-screenshot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.25s ease;
     }
 
-    .mock-main {
+    .frame-bar {
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .mock-header {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #162035;
-      padding-bottom: 12px;
-    }
-
-    .mock-hero-banner {
-      background: #11192C;
-      border: 1px solid #1D2A48;
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .mock-cards-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .mock-card {
-      background: #11192C;
-      border: 1.5px solid #1D2A48;
-      border-radius: 12px;
-      padding: 14px;
-      transition: all 0.2s ease;
-    }
-
-    .mock-card.focused-purple {
-      border-color: #8B5CF6;
-      background: #1E1A3D;
-      box-shadow: 0 0 24px rgba(139, 92, 246, 0.4);
-      transform: scale(1.02);
-    }
-
-    .mock-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .mock-btn {
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .mock-btn-primary {
-      background: linear-gradient(90deg, #7C4DFF, #8B5CF6);
-      color: #FFFFFF;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.5);
-    }
-
-    .mock-btn-secondary {
-      background: #11192C;
-      border: 1px solid #1D2A48;
-      color: #94A3B8;
-    }
-
-    /* Bento Grid Features (Anthropic / Apple Style) */
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-badge {
-      color: var(--accent-emerald);
+      padding: 10px 14px 4px;
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .frame-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .frame-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #E2E8F0;
+    }
+
+    /* Stats Ribbon */
+    .stats-ribbon {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 90px;
+    }
+
+    .stat-item {
+      text-align: center;
+      border-right: 1px solid var(--border-subtle);
+      padding: 0 10px;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 850;
+      color: var(--text-heading);
+      letter-spacing: -1px;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Section Typography */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      letter-spacing: 1px;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
       display: block;
     }
 
-    .section-h2 {
-      font-size: 40px;
+    .section-title {
+      font-size: 38px;
       font-weight: 800;
       letter-spacing: -1px;
-      color: #FFFFFF;
-      margin-bottom: 12px;
+      color: var(--text-heading);
+      line-height: 1.2;
+      margin-bottom: 16px;
     }
 
-    .section-p {
-      color: var(--text-muted);
+    .section-desc {
       font-size: 17px;
-      max-width: 620px;
-      margin: 0 auto;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
-    .bento-grid {
+    /* Features Grid (SaaS Cards) */
+    .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
       width: 100%;
       margin-bottom: 90px;
     }
 
-    .bento-card {
-      background: var(--bg-card);
+    .feature-card {
+      background: #FFFFFF;
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 30px;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
-      text-align: left;
     }
 
-    .bento-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-light);
+    .feature-card:hover {
+      border-color: #CBD5E1;
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-lg);
     }
 
-    .bento-card.col-span-2 {
-      grid-column: span 2;
-    }
-
-    .bento-icon-box {
+    .feature-icon-wrap {
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: rgba(0, 214, 143, 0.08);
-      border: 1px solid rgba(0, 214, 143, 0.2);
+      background: var(--accent-primary-light);
+      color: var(--accent-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
       margin-bottom: 20px;
-      color: var(--accent-emerald);
     }
 
-    .bento-card.purple .bento-icon-box {
-      background: rgba(139, 92, 246, 0.1);
-      border-color: rgba(139, 92, 246, 0.25);
+    .feature-icon-wrap.purple {
+      background: var(--accent-purple-light);
       color: var(--accent-purple);
     }
 
-    .bento-h3 {
-      font-size: 20px;
+    .feature-icon-wrap.emerald {
+      background: var(--accent-emerald-light);
+      color: var(--accent-emerald);
+    }
+
+    .feature-card-title {
+      font-size: 19px;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
+      color: var(--text-heading);
+      margin-bottom: 10px;
       letter-spacing: -0.3px;
     }
 
-    .bento-desc {
+    .feature-card-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Screenshots Gallery Grid */
+    .gallery-section {
+      width: 100%;
+      margin-bottom: 90px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+    }
+
+    .gallery-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .gallery-img-wrap {
+      background: #0B0F0E;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.02);
+    }
+
+    .gallery-content {
+      padding: 22px 24px;
+    }
+
+    .gallery-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .gallery-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* TV Install Card */
+    .install-box {
+      width: 100%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 90px;
+    }
+
+    .install-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .install-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .install-h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-heading);
+      letter-spacing: -0.5px;
+    }
+
+    .install-p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .url-bar-container {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .btn-copy-url {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy-url:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 90px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-q {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .faq-a {
       font-size: 14.5px;
       color: var(--text-muted);
       line-height: 1.6;
     }
 
-    /* Live Interactive DNS Speed Benchmarker */
-    .interactive-section {
+    /* SaaS Conversion CTA Banner */
+    .bottom-cta-banner {
       width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 40px;
-      margin-bottom: 90px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-      text-align: left;
-    }
-
-    .benchmark-header {
+      background: var(--text-heading);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 60px 40px;
+      text-align: center;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-xl);
+      margin-bottom: 40px;
     }
 
-    .btn-benchmark-run {
-      background: var(--accent-emerald);
-      color: #060908;
-      border: none;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 12px 24px;
-      border-radius: 10px;
-      cursor: pointer;
+    .cta-banner-h2 {
+      font-size: 38px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner-p {
+      font-size: 17px;
+      color: #94A3B8;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .btn-banner-download {
+      background: #FFFFFF;
+      color: var(--text-heading);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 12px;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: all 0.15s ease;
+      gap: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
-    .btn-benchmark-run:hover {
-      background: var(--accent-mint);
-      transform: scale(1.02);
-    }
-
-    .bench-row {
-      display: grid;
-      grid-template-columns: 220px 1fr 100px;
-      align-items: center;
-      gap: 20px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .bench-name {
-      font-weight: 700;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bench-bar-track {
-      background: #111815;
-      height: 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .bench-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .bench-ms {
-      font-size: 15px;
-      font-weight: 800;
-      text-align: right;
-      font-family: monospace;
-    }
-
-    /* TV Downloader Card (High Utility) */
-    .downloader-card {
-      width: 100%;
-      background: linear-gradient(145deg, #121A16 0%, #0D1311 100%);
-      border: 1px solid var(--border-light);
-      border-radius: 24px;
-      padding: 44px 36px;
-      margin-bottom: 90px;
-      text-align: left;
-      position: relative;
-    }
-
-    .dl-code-box {
-      background: #060908;
-      border: 1.5px solid var(--border-light);
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 0 20px;
-      font-family: monospace;
-      font-size: 16px;
-      color: var(--accent-mint);
-    }
-
-    .btn-copy {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-copy:hover {
-      border-color: var(--accent-emerald);
-      color: var(--accent-emerald);
-    }
-
-    /* Tech Specs Sheet */
-    .specs-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 24px;
-      text-align: left;
-    }
-
-    .specs-table tr {
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .specs-table td {
-      padding: 14px 12px;
-      font-size: 14px;
-    }
-
-    .specs-table td:first-child {
-      color: var(--text-muted);
-      width: 35%;
-      font-weight: 500;
-    }
-
-    .specs-table td:last-child {
-      color: var(--text-main);
-      font-weight: 700;
+    .btn-banner-download:hover {
+      background: #F1F5F9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     /* Footer */
     footer {
       width: 100%;
       border-top: 1px solid var(--border-subtle);
-      padding: 50px 24px;
-      background: #040605;
+      background: #FFFFFF;
+      padding: 44px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    footer a {
+      gap: 10px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      text-decoration: none;
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .hero-title { font-size: 42px; }
-      .bento-grid { grid-template-columns: 1fr; }
-      .bento-card.col-span-2 { grid-column: span 1; }
-      .tv-screen-mockup { grid-template-columns: 1fr; }
-      .mock-sidebar { display: none; }
-      .bench-row { grid-template-columns: 140px 1fr 70px; }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
     }
 
-    @media (max-width: 600px) {
-      .hero-title { font-size: 34px; }
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-title { font-size: 44px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-ribbon { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-item { border-right: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .steps-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: 34px; letter-spacing: -1px; }
       .hero-subtitle { font-size: 16px; }
-      .btn-hero-primary { width: 100%; justify-content: center; }
-      .btn-hero-secondary { width: 100%; justify-content: center; }
+      .btn-hero-primary, .btn-hero-secondary { width: 100%; justify-content: center; }
       .nav-links { display: none; }
-      .interactive-section { padding: 24px; }
-      .downloader-card { padding: 28px 20px; }
-      .dl-code-box { font-size: 13px; flex-direction: column; gap: 10px; align-items: flex-start; }
-    }
-
-    @keyframes pulseGlow {
-      0% { opacity: 0.7; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.02); }
+      .stats-ribbon { grid-template-columns: 1fr; }
+      .install-box { padding: 28px 20px; }
+      .url-bar-container { flex-direction: column; gap: 12px; align-items: stretch; }
+      .bottom-cta-banner { padding: 40px 20px; }
+      .cta-banner-h2 { font-size: 28px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb"></div>
+  <div class="bg-gradient-header"></div>
 
-  <!-- Glassmorphic Sticky Header -->
+  <!-- Clean SaaS Navbar -->
   <nav>
     <div class="nav-inner">
       <a href="#" class="nav-brand">
-        <img src="ic_logo_resolvia.jpg" alt="Resolvia" class="nav-logo-icon">
-        <span class="nav-brand-text">
+        <img src="ic_logo_resolvia.jpg" alt="Resolvia" class="nav-brand-logo">
+        <span class="nav-brand-title">
           Resolvia
-          <span class="nav-badge-craact">Craact Tech</span>
+          <span class="nav-brand-badge">SaaS for TV</span>
         </span>
       </a>
 
       <div class="nav-links">
-        <a href="#showcase">Showcase</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#benchmark">Live Benchmark</a>
-        <a href="#downloader">TV Install</a>
-        <a href="#specs">Specs</a>
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">TV Setup</a>
+        <a href="#faq">FAQ</a>
       </div>
 
-      <a href="Resolvia_DNS_Manager.apk" class="btn-nav-download" download="Resolvia_DNS_Manager.apk">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Download APK
-      </a>
+      <div class="nav-cta">
+        <a href="Resolvia_DNS_Manager.apk" class="btn-nav-primary" download="Resolvia_DNS_Manager.apk">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download APK
+        </a>
+      </div>
     </div>
   </nav>
 
-  <!-- Main Hero Section -->
-  <main>
+  <!-- Main Container -->
+  <main id="overview">
+    
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-dot"></span>
-        Enterprise Smart TV &amp; Android DNS Infrastructure
+      <div class="hero-badge">
+        <span class="badge-pulse"></span>
+        v1.0 Production Release &bull; Native Android TV &amp; Fire OS
       </div>
 
       <h1 class="hero-title">
-        The Autonomous DNS Engine.<br>
-        <span>Engineered for the Living Room.</span>
+        The Smart DNS &amp; Ad Blocker <br>
+        <span class="gradient-text">Engineered for the Big Screen.</span>
       </h1>
 
       <p class="hero-subtitle">
-        Zero-configuration DNS switching, 0ms local telemetry blocking, and dual-stack IPv4/IPv6 split-tunneling. Engineered from the ground up for 10-foot remote control precision.
+        Eliminate invasive streaming ads, bypass ISP throttling, and switch encrypted DNS servers in one click. Crafted with a 10-foot remote-control interface that feels like a polished TV product.
       </p>
 
       <div class="hero-cta-group">
         <a href="Resolvia_DNS_Manager.apk" class="btn-hero-primary" download="Resolvia_DNS_Manager.apk">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download for TV &amp; Mobile
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Free APK (6.7 MB)
         </a>
-        <a href="#benchmark" class="btn-hero-secondary">
-          ⚡ Compare Response Times
+        <a href="#install" class="btn-hero-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+          Install via Downloader Code
         </a>
       </div>
 
-      <div class="hero-meta">
-        <span>v1.0.0 Production Release</span>
-        <span>&bull;</span>
-        <span>Universal APK (6.7 MB)</span>
-        <span>&bull;</span>
-        <span>Android 5.0 to 16.0</span>
+      <div class="hero-proof">
+        <span class="proof-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Zero Root Required
+        </span>
+        <span class="proof-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Android 5.0 to 16.0
+        </span>
+        <span class="proof-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Full D-Pad Remote Support
+        </span>
+        <span class="proof-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          4K Streaming Friendly
+        </span>
       </div>
     </section>
 
-    <!-- Interactive Hardware/TV Bezel Showcase -->
-    <section class="showcase-container" id="showcase">
-      <div class="tv-bezel">
-        <div class="tv-screen-mockup">
-          <!-- Sidebar -->
-          <div class="mock-sidebar">
-            <div style="font-size: 13px; font-weight: 800; color: #FFF; margin-bottom: 8px;">🛡️ Resolvia TV</div>
-            <div class="mock-nav-item active">🏠  Home</div>
-            <div class="mock-nav-item">⛶  DNS Servers</div>
-            <div class="mock-nav-item">🌐  Network</div>
-            <div class="mock-nav-item">⚡  Features</div>
-            <div class="mock-nav-item">⚙️  Settings</div>
+    <!-- Main Showcase with Interactive Tabs -->
+    <section class="showcase-wrapper" id="screenshots">
+      <div class="showcase-tabs">
+        <button class="tab-btn active" onclick="switchScreenshot('tv_ui_suite.jpg', this)">Full 8-Screen Suite</button>
+        <button class="tab-btn" onclick="switchScreenshot('screen_home_focus.png', this)">Home Dashboard</button>
+        <button class="tab-btn" onclick="switchScreenshot('screen_dns_servers.png', this)">DNS Server Library</button>
+        <button class="tab-btn" onclick="switchScreenshot('screen_tv_landscape.png', this)">Live TV Experience</button>
+      </div>
+
+      <div class="tv-frame">
+        <div class="frame-bar">
+          <div class="frame-dots">
+            <span class="frame-dot"></span>
+            <span class="frame-dot"></span>
+            <span class="frame-dot"></span>
           </div>
-
-          <!-- Main Dashboard Area -->
-          <div class="mock-main">
-            <div class="mock-header">
-              <span style="font-weight: 700; font-size: 16px;">Dashboard Overview</span>
-              <span style="color: #00E676; font-size: 12px; font-weight: bold; background: rgba(0,230,118,0.1); padding: 4px 10px; border-radius: 999px;">📶 Wi-Fi 192.168.1.86 &bull; 10:24 PM</span>
-            </div>
-
-            <div class="mock-hero-banner">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: #FFF; margin-bottom: 4px;">Faster, Safer, Ad-Free TV</h4>
-                <p style="font-size: 12px; color: #94A3B8;">Autonomous DNS routing active. Blocking trackers across all TV applications.</p>
-              </div>
-              <img src="banner_resolvia.png" alt="Resolvia" style="height: 38px; width: auto;">
-            </div>
-
-            <div class="mock-cards-row">
-              <div class="mock-card">
-                <div style="font-size: 11px; color: #64748B;">DNS STATUS</div>
-                <div style="font-size: 15px; font-weight: 800; color: #00E676; margin-top: 4px;">● Active &amp; Protected</div>
-                <div style="font-size: 11px; color: #94A3B8; margin-top: 4px;">Ad Blocking: <strong>On</strong></div>
-              </div>
-
-              <!-- Focused Item: Highlights the 3.5dp Purple Glow -->
-              <div class="mock-card focused-purple">
-                <div style="font-size: 11px; color: #A78BFA;">ACTIVE PROVIDER (FOCUSED)</div>
-                <div style="font-size: 15px; font-weight: 800; color: #FFF; margin-top: 4px;">VortexShield DNS</div>
-                <div style="font-size: 11px; color: #A78BFA; margin-top: 4px;">94.140.14.14 &bull; 94.140.15.15</div>
-              </div>
-
-              <div class="mock-card">
-                <div style="font-size: 11px; color: #64748B;">NETWORK TELEMETRY</div>
-                <div style="font-size: 15px; font-weight: 800; color: #FFF; margin-top: 4px;">14 ms Avg Latency</div>
-                <div style="font-size: 11px; color: #00E676; margin-top: 4px;">0% Packet Drop Rate</div>
-              </div>
-            </div>
-
-            <div class="mock-actions">
-              <div class="mock-btn mock-btn-primary">⛶  Change DNS Server</div>
-              <div class="mock-btn mock-btn-secondary">⏱  Run Diagnostics</div>
-              <div class="mock-btn mock-btn-secondary">⭐  Protection Shields</div>
-            </div>
-          </div>
+          <span id="frameCaption">Resolvia TV Suite — Complete 1080p Android TV Design System</span>
+          <span>1920 &times; 1080</span>
+        </div>
+        <div class="tv-frame-inner">
+          <img id="activeScreenshot" src="tv_ui_suite.jpg" alt="Resolvia UI Screenshots" class="tv-screenshot-img">
         </div>
       </div>
     </section>
 
-    <!-- Bento Grid Section: Enterprise Architecture -->
-    <section class="section-title-wrap" id="architecture">
-      <span class="section-badge">Next-Gen Architecture</span>
-      <h2 class="section-h2">Architected for Speed. Built for Privacy.</h2>
-      <p class="section-p">Engineered to bypass the bottlenecks of standard network stacks with microscopic resource consumption.</p>
+    <!-- SaaS Metrics Ribbon -->
+    <div class="stats-ribbon">
+      <div class="stat-item">
+        <div class="stat-number">0 ms</div>
+        <div class="stat-label">Local Threat Filtering Latency</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Full Wire-Speed 4K/8K Streaming</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3.5 dp</div>
+        <div class="stat-label">High-Visibility Purple Focus Glow</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">&lt; 14 MB</div>
+        <div class="stat-label">Ultra-Lightweight RAM Footprint</div>
+      </div>
+    </div>
+
+    <!-- Core Features Grid -->
+    <section class="section-header" id="features">
+      <span class="section-tag">Enterprise Architecture</span>
+      <h2 class="section-title">Designed for Living Rooms. Powered by Modern DNS.</h2>
+      <p class="section-desc">Traditional VPNs slow down your connection by tunneling all gigabytes of video traffic. Resolvia splits the traffic intelligently.</p>
     </section>
 
-    <div class="bento-grid">
-      <!-- Card 1 -->
-      <div class="bento-card col-span-2">
-        <div class="bento-icon-box">⚡</div>
-        <h3 class="bento-h3">Zero-Throttling Split-Tunnel VpnService</h3>
-        <p class="bento-desc">
-          Unlike ordinary full-tunnel VPNs that route all gigabit video bandwidth through sluggish tunnels, Resolvia captures <strong>strictly Port 53 UDP/TCP DNS queries</strong>. Your 4K HDR streams on Netflix, YouTube, Prime, and Plex stream directly over physical Wi-Fi/Ethernet at wire speed.
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap emerald">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        </div>
+        <h3 class="feature-card-title">Port 53 Split-Tunneling</h3>
+        <p class="feature-card-desc">
+          Only lightweight DNS lookups are processed. Your 4K/8K media streams (Netflix, YouTube, Prime, Plex) bypass the tunnel and stream directly at maximum ISP bandwidth.
         </p>
       </div>
 
-      <!-- Card 2 -->
-      <div class="bento-card purple">
-        <div class="bento-icon-box">🎯</div>
-        <h3 class="bento-h3">3.5dp Purple Focus Engine</h3>
-        <p class="bento-desc">
-          Designed specifically for Android TV remote controls. An unmissable glowing purple focus ring and dynamic 1.05&times; elevation scale ensure you never lose your position on large TV screens.
+      <!-- Feature 2 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
+        </div>
+        <h3 class="feature-card-title">10-Foot D-Pad Focus Ring</h3>
+        <p class="feature-card-desc">
+          Never wonder which button is active. Built with an unmissable 3.5dp glowing purple stroke and 1.05&times; elevation animation on every remote control click.
         </p>
       </div>
 
-      <!-- Card 3 -->
-      <div class="bento-card">
-        <div class="bento-icon-box">🛡️</div>
-        <h3 class="bento-h3">0ms Local Threat Shield</h3>
-        <p class="bento-desc">
-          Ad networks, tracking beacons, and telemetry pings are intercepted on-device and resolved to <code>0.0.0.0</code> before ever contacting the public internet.
+      <!-- Feature 3 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </div>
+        <h3 class="feature-card-title">Curated Provider Library</h3>
+        <p class="feature-card-desc">
+          Preloaded with AdGuard, Cloudflare (1.1.1.1), Google Public, Quad9, and VortexShield. Switch configurations in a single tap without manually typing IP addresses.
         </p>
       </div>
 
-      <!-- Card 4 -->
-      <div class="bento-card">
-        <div class="bento-icon-box">🌐</div>
-        <h3 class="bento-h3">Dual-Stack IPv4 &amp; IPv6</h3>
-        <p class="bento-desc">
-          Future-proofed with native dual-stack resolution. Seamlessly routes modern IPv6 endpoints and encrypted DNS-over-HTTPS (DoH) providers.
+      <!-- Feature 4 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap emerald">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <h3 class="feature-card-title">0ms Threat &amp; Ad Interceptor</h3>
+        <p class="feature-card-desc">
+          Telemetry trackers, ad domains, and suspicious beacons are caught right on your device and answered with <code>0.0.0.0</code> before leaving your home network.
         </p>
       </div>
 
-      <!-- Card 5 -->
-      <div class="bento-card">
-        <div class="bento-icon-box">🔄</div>
-        <h3 class="bento-h3">Auto-Rebind on TV Boot</h3>
-        <p class="bento-desc">
-          Integrated with Android's direct-boot framework. Your custom DNS settings survive cold reboots, power cuts, and seamless Wi-Fi to Ethernet transitions.
+      <!-- Feature 5 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+        </div>
+        <h3 class="feature-card-title">Network Diagnostics &amp; Ping</h3>
+        <p class="feature-card-desc">
+          Built-in speed and latency benchmarking. Test your upstream response times to choose the fastest DNS server for your geographic location.
+        </p>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-card">
+        <div class="feature-icon-wrap purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        </div>
+        <h3 class="feature-card-title">Auto-Start on Boot</h3>
+        <p class="feature-card-desc">
+          Survives cold boots and TV power cycles. Once configured, Resolvia automatically rebinds protection every time your television turns on.
         </p>
       </div>
     </div>
 
-    <!-- Live Interactive Speed Benchmarking Section -->
-    <section class="interactive-section" id="benchmark">
-      <div class="benchmark-header">
+    <!-- Screenshots Deep-Dive Gallery -->
+    <section class="section-header">
+      <span class="section-tag">Interface Design</span>
+      <h2 class="section-title">Designed Specifically for 10-Foot Television Displays</h2>
+      <p class="section-desc">Take a closer look at the actual interface running on Android TV hardware.</p>
+    </section>
+
+    <div class="gallery-section">
+      <div class="gallery-grid">
+        <!-- Card 1 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap" onclick="switchScreenshot('screen_home_focus.png')">
+            <img src="screen_home_focus.png" alt="Home Dashboard Focus">
+          </div>
+          <div class="gallery-content">
+            <h4 class="gallery-title">Live Remote Focus Feedback</h4>
+            <p class="gallery-desc">Every active element glows with a distinct 3.5dp purple border so you always know where you are with your remote.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap" onclick="switchScreenshot('screen_dns_servers.png')">
+            <img src="screen_dns_servers.png" alt="DNS Server Library">
+          </div>
+          <div class="gallery-content">
+            <h4 class="gallery-title">One-Tap Provider Selection</h4>
+            <p class="gallery-desc">Categorized by Ad Blocker, Privacy, Family Safe, and Speed with real-time active indicators.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct TV Downloader Guide -->
+    <section class="install-box" id="install">
+      <div class="install-header">
         <div>
-          <span class="section-badge">Live Performance Engine</span>
-          <h2 style="font-size: 28px; font-weight: 800; color: #FFF; margin-top: 4px;">Upstream DNS Latency Comparison</h2>
-          <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Measured against real-world Anycast DNS query resolution.</p>
+          <span class="install-tag">Easy TV Installation</span>
+          <h3 class="install-h3">How to Install on Android TV &amp; Fire TV</h3>
+          <p class="install-p">No USB drives or cables needed. Use the popular <strong>Downloader by AFTVnews</strong> app on your TV.</p>
         </div>
-        <button class="btn-benchmark-run" onclick="simulateBenchmark()">
-          <span>↻</span> Retest Response Times
-        </button>
       </div>
 
-      <div class="bench-row">
-        <div class="bench-name">
-          <span style="color: var(--accent-emerald);">●</span> Cloudflare (1.1.1.1)
-        </div>
-        <div class="bench-bar-track">
-          <div class="bench-bar-fill" id="bar-cf" style="width: 25%; background: linear-gradient(90deg, #00D68F, #A1F5D2);"></div>
-        </div>
-        <div class="bench-ms" id="ms-cf" style="color: var(--accent-emerald);">14 ms</div>
+      <div class="url-bar-container">
+        <span class="url-text" id="copyUrl">https://resolvia.craact.com/app.apk</span>
+        <button class="btn-copy-url" onclick="copyDownloadUrl()">Copy Link</button>
       </div>
 
-      <div class="bench-row">
-        <div class="bench-name">
-          <span style="color: var(--accent-mint);">●</span> VortexShield DNS
-        </div>
-        <div class="bench-bar-track">
-          <div class="bench-bar-fill" id="bar-vs" style="width: 28%; background: linear-gradient(90deg, #00D68F, #6366F1);"></div>
-        </div>
-        <div class="bench-ms" id="ms-vs" style="color: var(--accent-mint);">16 ms</div>
-      </div>
-
-      <div class="bench-row">
-        <div class="bench-name">
-          <span style="color: #94A3B8;">●</span> Google Public (8.8.8.8)
-        </div>
-        <div class="bench-bar-track">
-          <div class="bench-bar-fill" id="bar-gg" style="width: 40%; background: #3B82F6;"></div>
-        </div>
-        <div class="bench-ms" id="ms-gg" style="color: #94A3B8;">22 ms</div>
-      </div>
-
-      <div class="bench-row">
-        <div class="bench-name">
-          <span style="color: #94A3B8;">●</span> Quad9 Security (9.9.9.9)
-        </div>
-        <div class="bench-bar-track">
-          <div class="bench-bar-fill" id="bar-q9" style="width: 52%; background: #8B5CF6;"></div>
-        </div>
-        <div class="bench-ms" id="ms-q9" style="color: #94A3B8;">28 ms</div>
-      </div>
-    </section>
-
-    <!-- TV Downloader App Helper Section -->
-    <section class="downloader-card" id="downloader">
-      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-        <span style="background: rgba(0,214,143,0.15); color: var(--accent-mint); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">TV REMOTE COMPATIBLE</span>
-      </div>
-      <h3 style="font-size: 26px; font-weight: 800; color: #FFF;">Deploy directly on your Android TV</h3>
-      <p style="color: var(--text-muted); font-size: 14.5px; margin-top: 6px;">
-        No flash drives or complex cables required. Install straight from the official <strong>Downloader</strong> app by AFTVnews on your television.
-      </p>
-
-      <div class="dl-code-box">
-        <span id="copyUrl">https://resolvia.craact.com/app.apk</span>
-        <button class="btn-copy" onclick="copyDownloadUrl()">Copy Direct Link</button>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px;">
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px;">
-          <div style="color: var(--accent-emerald); font-weight: 800; font-size: 13px;">STEP 1</div>
-          <div style="color: #FFF; font-weight: 600; font-size: 14px; margin: 4px 0;">Open Downloader</div>
-          <div style="color: var(--text-muted); font-size: 12px;">Launch the Downloader app on your Android TV or Fire Stick.</div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">Step 01</div>
+          <h4 class="step-title">Open Downloader</h4>
+          <p class="step-desc">Open the <strong>Downloader</strong> app on your Android TV or Fire Stick (free in Google Play &amp; Amazon Appstore).</p>
         </div>
 
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px;">
-          <div style="color: var(--accent-emerald); font-weight: 800; font-size: 13px;">STEP 2</div>
-          <div style="color: #FFF; font-weight: 600; font-size: 14px; margin: 4px 0;">Enter URL &amp; Go</div>
-          <div style="color: var(--text-muted); font-size: 12px;">Type the URL above into the address bar and click Go.</div>
+        <div class="step-card">
+          <div class="step-num">Step 02</div>
+          <h4 class="step-title">Enter URL &amp; Go</h4>
+          <p class="step-desc">Type the direct APK link shown above into the URL box and select <strong>Go</strong> to start downloading.</p>
         </div>
 
-        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px;">
-          <div style="color: var(--accent-emerald); font-weight: 800; font-size: 13px;">STEP 3</div>
-          <div style="color: #FFF; font-weight: 600; font-size: 14px; margin: 4px 0;">One-Tap Install</div>
-          <div style="color: var(--text-muted); font-size: 12px;">Click Install to immediately enjoy ad-free, high-speed streaming.</div>
+        <div class="step-card">
+          <div class="step-num">Step 03</div>
+          <h4 class="step-title">Launch &amp; Protect</h4>
+          <p class="step-desc">Click <strong>Install</strong> when prompted, open Resolvia, select your desired DNS preset, and you're protected.</p>
         </div>
       </div>
     </section>
 
-    <!-- Technical Specifications Matrix -->
-    <section class="section-title-wrap" id="specs">
-      <span class="section-badge">Engineering Transparency</span>
-      <h2 class="section-h2">Technical Architecture Sheet</h2>
+    <!-- FAQ Accordion -->
+    <section class="section-header" id="faq">
+      <span class="section-tag">Frequently Asked Questions</span>
+      <h2 class="section-title">Common Questions &amp; Answers</h2>
     </section>
 
-    <div style="width: 100%; max-width: 820px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 24px; margin-bottom: 90px;">
-      <table class="specs-table">
-        <tbody>
-          <tr>
-            <td>Package Name</td>
-            <td><code>com.dnstv.app</code></td>
-          </tr>
-          <tr>
-            <td>Version &amp; Channel</td>
-            <td>1.0.0 (Enterprise Production Build)</td>
-          </tr>
-          <tr>
-            <td>Binary Footprint</td>
-            <td>~6.7 MB (Clean native Kotlin, zero C-library bloat)</td>
-          </tr>
-          <tr>
-            <td>Runtime RAM Usage</td>
-            <td>&lt; 14 MB (Minimal foreground daemon profile)</td>
-          </tr>
-          <tr>
-            <td>Platform Support</td>
-            <td>Android TV, Google TV, Fire OS, NVIDIA Shield, Chromecast, Android Mobile</td>
-          </tr>
-          <tr>
-            <td>Minimum API Level</td>
-            <td>Android 5.0 (API 21) &rarr; Android 16.0 (Baklava)</td>
-          </tr>
-          <tr>
-            <td>Default Presets</td>
-            <td>VortexShield (94.140.14.14), Cloudflare, Google Public, Quad9, AdGuard, NextDNS</td>
-          </tr>
-          <tr>
-            <td>Network Security</td>
-            <td>Zero root access required. Compliant with standard Android VpnService isolation.</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="faq-section">
+      <div class="faq-item">
+        <h4 class="faq-q">Does Resolvia slow down video streaming on Netflix, YouTube, or Prime?</h4>
+        <p class="faq-a">No. Resolvia uses a DNS-only split tunnel. Only domain lookups (under 1 kilobyte) pass through the resolver. 100% of video streaming data flows directly over your native Wi-Fi or Ethernet connection at wire speed.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4 class="faq-q">Do I need to root my Android TV device?</h4>
+        <p class="faq-a">Not at all. Resolvia runs natively on Android TV 5.0 up to Android 16 using standard Android VpnService APIs without needing root or developer options.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4 class="faq-q">How does Resolvia block ads and trackers on a TV?</h4>
+        <p class="faq-a">When an app attempts to reach a known advertising network or tracking beacon, Resolvia intercepts the query and returns 0.0.0.0 locally. The ad connection fails instantly with 0ms delay, preventing the ad from loading.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4 class="faq-q">Can I revert back to my original ISP DNS?</h4>
+        <p class="faq-a">Yes. Simply open Resolvia, choose "Reset to Default (DHCP)", or toggle the connection off. Your TV will immediately return to your router's default DNS settings.</p>
+      </div>
     </div>
+
+    <!-- Final High-Impact SaaS Banner -->
+    <section class="bottom-cta-banner">
+      <h2 class="cta-banner-h2">Experience a Cleaner, Faster TV Today.</h2>
+      <p class="cta-banner-p">
+        Download the standalone APK now and enjoy an ad-free, high-speed streaming experience across all your favorite television apps.
+      </p>
+      <a href="Resolvia_DNS_Manager.apk" class="btn-banner-download" download="Resolvia_DNS_Manager.apk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download Resolvia APK (Free)
+      </a>
+    </section>
 
   </main>
 
-  <!-- Global Enterprise Footer -->
+  <!-- Clean SaaS Footer -->
   <footer>
-    <img src="banner_resolvia.png" alt="Resolvia" style="height: 32px; width: auto; opacity: 0.8; margin-bottom: 8px;">
-    <p>A flagship product of <strong>Craact Technologies</strong> &bull; Designing the Core of Tomorrow’s Enterprise.</p>
-    <p style="color: var(--text-dim); font-size: 11.5px;">Confidential Enterprise Release &bull; Search Engine Indexing Prohibited by System Policy</p>
+    <div class="footer-brand">
+      <img src="ic_logo_resolvia.jpg" alt="Resolvia">
+      <span>Resolvia DNS &bull; A Craact Technologies Product</span>
+    </div>
+    <p>Designing the Core of Tomorrow's Enterprise Infrastructure.</p>
+    <p style="color: var(--text-light); font-size: 12px; margin-top: 6px;">
+      Direct Deployment Distribution &bull; Search Engine Indexing Disabled
+    </p>
   </footer>
 
   <script>
-    // Copy URL helper
+    // Tabbed Screenshot Switcher
+    var captions = {
+      'tv_ui_suite.jpg': 'Resolvia TV Suite — Complete 1080p Android TV Design System (8 Screens)',
+      'screen_home_focus.png': 'Home Dashboard — Real Android TV Capture with 3.5dp Purple Focus Ring',
+      'screen_dns_servers.png': 'DNS Server Library — Curated Presets with One-Tap Selection',
+      'screen_tv_landscape.png': 'Live Television View — Native 16:9 Landscape Remote Navigation'
+    };
+
+    function switchScreenshot(imgSrc, btnElement) {
+      var img = document.getElementById('activeScreenshot');
+      var caption = document.getElementById('frameCaption');
+      
+      img.style.opacity = '0';
+      setTimeout(function() {
+        img.src = imgSrc;
+        img.style.opacity = '1';
+        if (caption && captions[imgSrc]) {
+          caption.innerText = captions[imgSrc];
+        }
+      }, 150);
+
+      if (btnElement) {
+        var allTabs = document.querySelectorAll('.tab-btn');
+        allTabs.forEach(function(tab) {
+          tab.classList.remove('active');
+        });
+        btnElement.classList.add('active');
+      }
+    }
+
+    // Direct URL copy function
     function copyDownloadUrl() {
-      var urlText = document.getElementById('copyUrl').innerText;
-      navigator.clipboard.writeText(urlText).then(function() {
-        var btn = document.querySelector('.btn-copy');
-        btn.innerText = 'Copied to Clipboard! ✓';
-        btn.style.color = 'var(--accent-emerald)';
-        btn.style.borderColor = 'var(--accent-emerald)';
+      var url = document.getElementById('copyUrl').innerText;
+      navigator.clipboard.writeText(url).then(function() {
+        var btn = document.querySelector('.btn-copy-url');
+        btn.innerText = 'Copied! ✓';
+        btn.style.background = '#059669';
         setTimeout(function() {
-          btn.innerText = 'Copy Direct Link';
-          btn.style.color = 'var(--text-main)';
-          btn.style.borderColor = 'var(--border-subtle)';
-        }, 2200);
+          btn.innerText = 'Copy Link';
+          btn.style.background = 'var(--accent-primary)';
+        }, 2000);
       });
     }
 
-    // Benchmark Simulator
-    function simulateBenchmark() {
-      var cf = Math.floor(Math.random() * 4) + 12;
-      var vs = Math.floor(Math.random() * 4) + 14;
-      var gg = Math.floor(Math.random() * 5) + 20;
-      var q9 = Math.floor(Math.random() * 6) + 26;
-
-      document.getElementById('ms-cf').innerText = cf + ' ms';
-      document.getElementById('ms-vs').innerText = vs + ' ms';
-      document.getElementById('ms-gg').innerText = gg + ' ms';
-      document.getElementById('ms-q9').innerText = q9 + ' ms';
-
-      document.getElementById('bar-cf').style.width = (cf * 1.8) + '%';
-      document.getElementById('bar-vs').style.width = (vs * 1.8) + '%';
-      document.getElementById('bar-gg').style.width = (gg * 1.8) + '%';
-      document.getElementById('bar-q9').style.width = (q9 * 1.8) + '%';
-    }
-
-    // Auto-detect host for copy box
+    // Dynamic Host Detection for Copy URL
     (function() {
       try {
         if (window.location.origin) {
