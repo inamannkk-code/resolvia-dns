@@ -1,0 +1,11 @@
+# Ensure search engines do not index this subdomain
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
+
+# Force correct APK MIME type for Android TV & Mobile
+AddType application/vnd.android.package-archive .apk
+
+# Direct directory index
+DirectoryIndex index.html
